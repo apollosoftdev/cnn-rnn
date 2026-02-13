@@ -1,0 +1,29 @@
+[build]
+  publish = "."
+
+# No build command needed - pure static HTML/CSS site
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache CSS and static assets for 1 year
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache HTML pages for 1 hour (allows quick updates)
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# SPA-style fallback not needed, but ensure clean URLs work
+[[redirects]]
+  from = "/pages/*"
+  to = "/pages/:splat"
+  status = 200
