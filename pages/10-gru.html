@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 - GRU | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="09-lstm.html" class="nav-btn">&larr; LSTM</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="11-comparison.html" class="nav-btn">Next: Compare &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 10</div>
+  <h1>GRU (Gated Recurrent Unit)</h1>
+  <p class="lead">GRU is LSTM's simpler, faster sibling. It achieves similar performance using only <strong>2 gates</strong> (instead of 3) and <strong>no separate cell state</strong>. Fewer parameters = faster training.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> If LSTM is a full notebook system (notebook + sticky notes + highlighter), GRU is a <strong>single smart notebook</strong> that automatically manages what to write and what to erase. It combines LSTM's forget and input gates into one "update gate" and directly uses the hidden state as memory. Simpler tools, often similar results.
+  </div>
+</div>
+
+<!-- Gate Diagram -->
+<div class="block">
+  <h2>Visual: GRU's 2 Gates</h2>
+
+  <div class="visual">
+    <div class="visual-title">GRU: Simpler than LSTM but still powerful</div>
+    <div class="gate-diagram">
+      <div class="gate-row">
+        <div class="gate-box reset">
+          <strong>Reset Gate (r<sub>t</sub>)</strong>
+          <div class="gate-label">r = &sigma;(W<sub>r</sub>&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label" style="color:var(--orange2)">"How much past to ignore?"</div>
+          <div class="gate-label">r &rarr; 0: forget past completely</div>
+          <div class="gate-label">r &rarr; 1: remember everything</div>
+        </div>
+        <div class="gate-connector">&rarr;</div>
+        <div class="gate-box update">
+          <strong>Update Gate (z<sub>t</sub>)</strong>
+          <div class="gate-label">z = &sigma;(W<sub>z</sub>&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label" style="color:var(--accent2)">"How much to update?"</div>
+          <div class="gate-label">Combines LSTM's forget + input</div>
+          <div class="gate-label">z &rarr; 0: use new info</div>
+          <div class="gate-label">z &rarr; 1: keep old state</div>
+        </div>
+        <div class="gate-connector">&rarr;</div>
+        <div class="gate-box" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.4);color:var(--green2)">
+          <strong>Hidden State Update</strong>
+          <div class="gate-label">h&#771; = tanh(W&middot;[r*h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label">h<sub>t</sub> = (1-z)&middot;h<sub>t-1</sub> + z&middot;h&#771;</div>
+          <div class="gate-label" style="color:var(--green2)">Blend old and new</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula">h<sub>t</sub> = (1 - z<sub>t</sub>) &middot; h<sub>t-1</sub> + z<sub>t</sub> &middot; h&#771;<sub>t</sub></div>
+  <p style="text-align:center;font-size:.85rem;color:var(--text3)">New state = (how much to keep old) &times; old + (how much to add new) &times; new candidate</p>
+</div>
+
+<!-- LSTM vs GRU Comparison -->
+<div class="block">
+  <h2>GRU vs LSTM: Side-by-Side</h2>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Aspect</th><th>LSTM</th><th>GRU</th></tr>
+      <tr><td><strong>Gates</strong></td><td>3 (forget, input, output)</td><td>2 (reset, update)</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Cell state + hidden state (separate)</td><td>Hidden state only (merged)</td></tr>
+      <tr><td><strong>Parameters</strong></td><td>More (~4x basic RNN)</td><td>Fewer (~3x basic RNN, ~25% less than LSTM)</td></tr>
+      <tr><td><strong>Training speed</strong></td><td>Slower</td><td>Faster</td></tr>
+      <tr><td><strong>Long sequences</strong></td><td>Excellent (best for very long)</td><td>Good (may struggle on very long)</td></tr>
+      <tr><td><strong>Performance</strong></td><td>Slightly better on complex tasks</td><td>Similar or equal on most tasks</td></tr>
+      <tr><td><strong>When to use</strong></td><td>Complex tasks, long sequences, large datasets</td><td>Faster training needed, smaller datasets, similar accuracy</td></tr>
+    </table>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">RULE OF THUMB</span>
+    Start with <strong>GRU</strong> (faster to experiment). If performance isn't good enough, try <strong>LSTM</strong>. On many real-world tasks, the difference is minimal. GRU shines when you need quick iteration or have limited compute resources.
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code: GRU for Time Series Forecasting</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build a stacked GRU model to predict stock-like time series data. We use <strong>2 GRU layers stacked</strong> (the output of GRU-1 feeds into GRU-2) for deeper pattern recognition, with Dropout to prevent overfitting.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>10_gru_timeseries.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> GRU, Dense, Dropout
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Generate fake stock price data</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Random walk: each value is the previous value + a random change</span>
+<span class="cm"># This simulates how stock prices move (unpredictable short-term,</span>
+<span class="cm"># but with underlying trends the GRU can learn)</span>
+np.random.seed(<span class="num">42</span>)  <span class="cm"># reproducible results</span>
+raw_data = np.cumsum(np.random.randn(<span class="num">1000</span>) * <span class="num">0.5</span>) + <span class="num">100</span>
+
+<span class="cm"># Normalize to mean=0, std=1 (helps neural networks train better)</span>
+<span class="cm"># Before: values around 100 (raw prices)</span>
+<span class="cm"># After: values around 0 (standardized)</span>
+data = (raw_data - raw_data.mean()) / raw_data.std()
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Create sequences (look back 20 days to predict next day)</span>
+<span class="cm"># ============================================================</span>
+seq_len = <span class="num">20</span>  <span class="cm"># use 20 past values to predict the next</span>
+X, y = [], []
+
+<span class="cm"># Create sliding windows:</span>
+<span class="cm"># X[0] = days 0-19  -> y[0] = day 20</span>
+<span class="cm"># X[1] = days 1-20  -> y[1] = day 21</span>
+<span class="cm"># ...and so on for 980 samples</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(data) - seq_len):
+    X.append(data[i : i + seq_len])
+    y.append(data[i + seq_len])
+
+<span class="cm"># Reshape for GRU: (samples, timesteps, features)</span>
+X = np.array(X).reshape(-<span class="num">1</span>, seq_len, <span class="num">1</span>)  <span class="cm"># (980, 20, 1)</span>
+y = np.array(y)                            <span class="cm"># (980,)</span>
+
+<span class="cm"># Split into training (80%) and testing (20%)</span>
+split = <span class="bi">int</span>(<span class="bi">len</span>(X) * <span class="num">0.8</span>)
+X_train, X_test = X[:split], X[split:]
+y_train, y_test = y[:split], y[split:]
+
+<span class="bi">print</span>(<span class="str">f"Training: {X_train.shape[0]} samples, Test: {X_test.shape[0]} samples"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build stacked GRU model</span>
+<span class="cm"># ============================================================</span>
+model = Sequential([
+
+    <span class="cm"># GRU LAYER 1: First level of pattern recognition</span>
+    <span class="cm"># 64 = number of memory units (how much the GRU can remember)</span>
+    <span class="cm"># return_sequences=True: output the hidden state at EVERY timestep</span>
+    <span class="cm">#   (not just the last one) because GRU layer 2 needs a sequence input</span>
+    <span class="cm">#   Without this, GRU-2 would only get 1 value instead of 20</span>
+    GRU(<span class="num">64</span>, return_sequences=<span class="kw">True</span>, input_shape=(seq_len, <span class="num">1</span>)),
+
+    <span class="cm"># Dropout between GRU layers prevents overfitting</span>
+    <span class="cm"># Randomly zeros 20% of connections during training</span>
+    Dropout(<span class="num">0.2</span>),
+
+    <span class="cm"># GRU LAYER 2: Deeper pattern recognition</span>
+    <span class="cm"># 32 units (smaller, we're compressing information)</span>
+    <span class="cm"># return_sequences=False (default): only output the FINAL state</span>
+    <span class="cm">#   because the Dense layer expects a single vector, not a sequence</span>
+    GRU(<span class="num">32</span>),
+
+    Dropout(<span class="num">0.2</span>),
+
+    <span class="cm"># Dense(1): predict one number (tomorrow's value)</span>
+    <span class="cm"># No activation = linear output (can be any number, not just 0-1)</span>
+    Dense(<span class="num">1</span>),
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Compile and train</span>
+<span class="cm"># ============================================================</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,  <span class="cm"># adaptive learning rate</span>
+    loss=<span class="str">'mse'</span>,       <span class="cm"># Mean Squared Error for regression</span>
+)
+
+<span class="cm"># Train: 30 epochs, validate on test data after each epoch</span>
+history = model.fit(
+    X_train, y_train,
+    epochs=<span class="num">30</span>,
+    batch_size=<span class="num">32</span>,
+    validation_data=(X_test, y_test),
+    verbose=<span class="num">1</span>,
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Evaluate</span>
+<span class="cm"># ============================================================</span>
+test_loss = model.evaluate(X_test, y_test, verbose=<span class="num">0</span>)
+<span class="bi">print</span>(<span class="str">f"\nTest MSE: {test_loss:.4f}"</span>)
+<span class="bi">print</span>(<span class="str">f"Test RMSE: {np.sqrt(test_loss):.4f}"</span>)
+<span class="cm"># Lower RMSE = more accurate predictions</span>
+
+<span class="cm"># Make a sample prediction</span>
+sample = X_test[<span class="num">0</span>:1]  <span class="cm"># first test sequence</span>
+pred = model.predict(sample, verbose=<span class="num">0</span>)
+<span class="bi">print</span>(<span class="str">f"Predicted: {pred[0][0]:.4f}, Actual: {y_test[0]:.4f}"</span>)</code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">WHY STACKED GRU?</span>
+    Stacking 2 GRU layers lets the network learn at <strong>multiple levels</strong>:<br>
+    - <strong>GRU Layer 1:</strong> Learns low-level patterns (e.g., "values have been going up for 5 days")<br>
+    - <strong>GRU Layer 2:</strong> Learns higher-level patterns from GRU-1's outputs (e.g., "this uptrend is losing momentum")<br>
+    - <strong>return_sequences=True</strong> on Layer 1 is critical: it passes the full sequence of hidden states to Layer 2. Without it, Layer 2 would only see the final summary.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="09-lstm.html">&larr; LSTM</a>
+  <a href="11-comparison.html">Next: Architecture Comparison &rarr;</a>
+</div>
+</main>
+</body>
+</html>

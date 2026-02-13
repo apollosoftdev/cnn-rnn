@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 - Back Propagation | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="03-forward-prop.html" class="nav-btn">&larr; Forward Prop</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="05-activation.html" class="nav-btn">Next: Activation &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 04</div>
+  <h1>Back Propagation</h1>
+  <p class="lead">How neural networks learn from mistakes. After forward propagation makes a prediction, backpropagation calculates "who is responsible for the error" and adjusts weights to reduce it.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> A student takes a test (forward pass) and gets a score (loss). The teacher identifies which questions were wrong and traces back: "You got this wrong because you misunderstood Chapter 3" (backward pass). The student then studies Chapter 3 harder (weight update). <strong>Repeat test &rarr; check errors &rarr; fix weaknesses</strong> until the score improves.
+  </div>
+</div>
+
+<!-- Visual: The 4 Steps -->
+<div class="block">
+  <h2>Visual: The 4 Steps of Training</h2>
+  <div class="visual">
+    <div class="visual-title">One training iteration</div>
+    <div class="flow">
+      <div class="flow-box green-b">
+        <strong>1. Forward Pass</strong><br>
+        <small>Input &rarr; prediction</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box pink-b">
+        <strong>2. Compute Loss</strong><br>
+        <small>How wrong is it?</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box orange-b">
+        <strong>3. Backward Pass</strong><br>
+        <small>Who caused the error?</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box purple-b">
+        <strong>4. Update Weights</strong><br>
+        <small>Fix the mistakes</small>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text3);font-size:.82rem;margin-top:1rem">This cycle repeats thousands of times until the network's predictions are accurate</p>
+  </div>
+</div>
+
+<!-- Chain Rule Visual -->
+<div class="block">
+  <h2>The Chain Rule: Heart of Backpropagation</h2>
+  <p>Backpropagation uses the <strong>chain rule</strong> from calculus to figure out how much each weight contributed to the error. Think of it as <strong>blame assignment</strong>: tracing the error backwards through each layer.</p>
+
+  <div class="visual">
+    <div class="visual-title">Chain Rule = Multiplying gradients backward</div>
+    <div class="flow">
+      <div class="flow-box pink-b">
+        <strong>&part;Loss/&part;output</strong><br>
+        <small>"How much does loss change when output changes?"</small>
+      </div>
+      <div class="flow-arrow">&times;</div>
+      <div class="flow-box orange-b">
+        <strong>&part;output/&part;z</strong><br>
+        <small>"How much does output change when z changes?"</small>
+      </div>
+      <div class="flow-arrow">&times;</div>
+      <div class="flow-box purple-b">
+        <strong>&part;z/&part;weight</strong><br>
+        <small>"How much does z change when weight changes?"</small>
+      </div>
+      <div class="flow-arrow">=</div>
+      <div class="flow-box green-b">
+        <strong>&part;Loss/&part;weight</strong><br>
+        <small>"How to adjust this weight"</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula">Weight Update: &nbsp; w<sub>new</sub> = w<sub>old</sub> - learning_rate &times; &part;Loss/&part;w</div>
+  <p style="text-align:center;font-size:.85rem;color:var(--text3)">Subtract the gradient to move the weight in the direction that <strong>reduces</strong> the loss</p>
+</div>
+
+<!-- Key Concepts -->
+<div class="block">
+  <h2>Key Concepts</h2>
+  <div class="cards">
+    <div class="card hl-green">
+      <h4>1. Forward Pass</h4>
+      <p>Run input through the network, <strong>save all intermediate values</strong> (z, a at each layer). We need these saved values to compute gradients in the backward pass.</p>
+    </div>
+    <div class="card hl-pink">
+      <h4>2. Loss Calculation</h4>
+      <p>Compare prediction vs truth. <strong>MSE</strong>: L = (y - y&#770;)&sup2;/2 for regression. <strong>Cross-Entropy</strong>: L = -y&middot;log(y&#770;) for classification. Bigger loss = worse prediction.</p>
+    </div>
+    <div class="card hl-orange">
+      <h4>3. Backward Pass</h4>
+      <p>Starting from the loss, compute gradients layer by layer going <strong>backwards</strong>. Each layer asks: "how much did MY weights cause the error?" using the chain rule.</p>
+    </div>
+    <div class="card hl-purple">
+      <h4>4. Weight Update (Gradient Descent)</h4>
+      <p><strong>w = w - lr &times; gradient</strong>. The learning rate (lr) controls step size. Too big = overshoot. Too small = too slow. Adam optimizer adjusts lr automatically.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code: Manual Backpropagation (Every Step Shown)</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build the <strong>simplest possible network</strong> (1 input &rarr; 1 hidden &rarr; 1 output) and manually compute every gradient step-by-step. No framework &mdash; just math, so you can see exactly what "learning" looks like.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python</span><span>04_backpropagation.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Define helper functions</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">sigmoid</span>(z):
+    <span class="cm"># Squash any number to range (0, 1)</span>
+    <span class="cm"># Used as activation function for our simple network</span>
+    <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + np.exp(-z))
+
+<span class="kw">def</span> <span class="fn">sigmoid_derivative</span>(a):
+    <span class="cm"># If a = sigmoid(z), then the derivative is a * (1 - a)</span>
+    <span class="cm"># We need this to compute gradients in the backward pass</span>
+    <span class="cm"># Example: sigmoid_derivative(0.5) = 0.5 * 0.5 = 0.25</span>
+    <span class="kw">return</span> a * (<span class="num">1</span> - a)
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Initialize the network</span>
+<span class="cm"># Network: 1 input -> 1 hidden neuron -> 1 output neuron</span>
+<span class="cm"># ============================================================</span>
+
+<span class="cm"># Training data: we want the network to learn that input 0.5 -> output 1.0</span>
+x = <span class="num">0.5</span>         <span class="cm"># input value</span>
+y_true = <span class="num">1.0</span>    <span class="cm"># correct answer (what we want the network to predict)</span>
+lr = <span class="num">0.5</span>         <span class="cm"># learning rate (how big each weight adjustment is)</span>
+
+<span class="cm"># Start with small random weights</span>
+w1 = <span class="num">0.3</span>    <span class="cm"># weight from input to hidden neuron</span>
+b1 = <span class="num">0.1</span>    <span class="cm"># bias of hidden neuron</span>
+w2 = <span class="num">0.7</span>    <span class="cm"># weight from hidden neuron to output</span>
+b2 = <span class="num">0.2</span>    <span class="cm"># bias of output neuron</span>
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Training loop - repeat forward + backward many times</span>
+<span class="cm"># ============================================================</span>
+
+<span class="bi">print</span>(<span class="str">"Training started..."</span>)
+<span class="bi">print</span>(<span class="str">f"{'Epoch':>5} | {'Prediction':>10} | {'Loss':>10} | {'w1':>6} | {'w2':>6}"</span>)
+<span class="bi">print</span>(<span class="str">"-"</span> * <span class="num">55</span>)
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="bi">range</span>(<span class="num">20</span>):
+
+    <span class="cm"># ---- FORWARD PASS: compute prediction ----</span>
+
+    <span class="cm"># Hidden neuron:</span>
+    z1 = w1 * x + b1        <span class="cm"># weighted sum: 0.3 * 0.5 + 0.1 = 0.25</span>
+    a1 = sigmoid(z1)         <span class="cm"># activation: sigmoid(0.25) = 0.5622</span>
+
+    <span class="cm"># Output neuron:</span>
+    z2 = w2 * a1 + b2        <span class="cm"># weighted sum: 0.7 * 0.5622 + 0.2 = 0.5935</span>
+    a2 = sigmoid(z2)          <span class="cm"># prediction:  sigmoid(0.5935) = 0.6441</span>
+
+    <span class="cm"># ---- COMPUTE LOSS: how wrong is the prediction? ----</span>
+    <span class="cm"># MSE loss = 0.5 * (correct - predicted)^2</span>
+    <span class="cm"># We want this number to get smaller each epoch</span>
+    loss = <span class="num">0.5</span> * (y_true - a2) ** <span class="num">2</span>
+
+    <span class="cm"># ---- BACKWARD PASS: compute gradients using chain rule ----</span>
+
+    <span class="cm"># Start from the loss and work backwards:</span>
+
+    <span class="cm"># Gradient of loss with respect to output a2:</span>
+    <span class="cm"># dL/da2 = -(y_true - a2) = -(1.0 - 0.6441) = -0.3559</span>
+    <span class="cm"># Negative means: increasing a2 would DECREASE loss (good!)</span>
+    dL_da2 = -(y_true - a2)
+
+    <span class="cm"># Gradient of output activation with respect to z2:</span>
+    <span class="cm"># da2/dz2 = sigmoid_derivative(a2) = a2 * (1 - a2)</span>
+    da2_dz2 = sigmoid_derivative(a2)
+
+    <span class="cm"># Gradient of z2 with respect to w2:</span>
+    <span class="cm"># z2 = w2 * a1 + b2, so dz2/dw2 = a1</span>
+    dz2_dw2 = a1
+
+    <span class="cm"># CHAIN RULE: multiply all pieces together</span>
+    <span class="cm"># dL/dw2 = dL/da2 * da2/dz2 * dz2/dw2</span>
+    dL_dw2 = dL_da2 * da2_dz2 * dz2_dw2
+    dL_db2 = dL_da2 * da2_dz2 * <span class="num">1</span>  <span class="cm"># dz2/db2 = 1</span>
+
+    <span class="cm"># Continue chain rule backward to hidden layer:</span>
+    <span class="cm"># dL/da1 = dL/da2 * da2/dz2 * dz2/da1</span>
+    <span class="cm"># (dz2/da1 = w2, because z2 = w2 * a1 + b2)</span>
+    dL_da1 = dL_da2 * da2_dz2 * w2
+
+    <span class="cm"># dL/dw1 = dL/da1 * da1/dz1 * dz1/dw1</span>
+    dL_dw1 = dL_da1 * sigmoid_derivative(a1) * x
+    dL_db1 = dL_da1 * sigmoid_derivative(a1) * <span class="num">1</span>
+
+    <span class="cm"># ---- UPDATE WEIGHTS: move in the opposite direction of gradient ----</span>
+    <span class="cm"># w_new = w_old - learning_rate * gradient</span>
+    <span class="cm"># Subtracting because we want to DECREASE the loss</span>
+    w2 = w2 - lr * dL_dw2
+    b2 = b2 - lr * dL_db2
+    w1 = w1 - lr * dL_dw1
+    b1 = b1 - lr * dL_db1
+
+    <span class="cm"># Print progress every 2 epochs</span>
+    <span class="kw">if</span> epoch % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="bi">print</span>(<span class="str">f"{epoch:>5} | {a2:>10.4f} | {loss:>10.6f} | {w1:>6.3f} | {w2:>6.3f}"</span>)
+
+<span class="bi">print</span>(<span class="str">"-"</span> * <span class="num">55</span>)
+<span class="bi">print</span>(<span class="str">f"Final prediction: {a2:.4f}  (target was {y_true})"</span>)
+<span class="bi">print</span>(<span class="str">f"Final loss:       {loss:.6f}  (started much higher!)"</span>)
+
+<span class="cm"># Expected output (approximate):</span>
+<span class="cm"># Epoch |  Prediction |       Loss |     w1 |     w2</span>
+<span class="cm"># -------------------------------------------------------</span>
+<span class="cm">#     0 |     0.6441  |   0.063324 |  0.306 |  0.741</span>
+<span class="cm">#     2 |     0.7209  |   0.038942 |  0.315 |  0.812</span>
+<span class="cm">#     4 |     0.7774  |   0.024791 |  0.326 |  0.879</span>
+<span class="cm">#    ...gradually getting closer to 1.0...</span>
+<span class="cm">#    18 |     0.9078  |   0.004251 |  0.379 |  1.193</span>
+<span class="cm"># The prediction improves from 0.64 -> 0.91 in just 20 steps!</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">KEY TAKEAWAY</span>
+    <strong>What just happened:</strong><br>
+    1. The network started predicting ~0.64 (wrong, should be 1.0)<br>
+    2. Each epoch: forward pass &rarr; measure error &rarr; backward pass (chain rule) &rarr; adjust weights<br>
+    3. After 20 epochs: prediction improved to ~0.91<br>
+    4. With more epochs, it gets even closer to 1.0<br><br>
+    <strong>This is how ALL neural networks learn</strong> &mdash; TensorFlow and PyTorch do exactly this, just automatically and much faster.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="03-forward-prop.html">&larr; Forward Propagation</a>
+  <a href="05-activation.html">Next: Activation Functions &rarr;</a>
+</div>
+</main>
+</body>
+</html>

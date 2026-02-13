@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Study - CNN & RNN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages/style.css">
+<style>
+.hero{text-align:center;padding:4rem 0 3rem}
+.hero h1{font-size:3.5rem;font-weight:900;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff,var(--accent2),var(--cyan2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-size:1.2rem;color:var(--text2);font-weight:300;max-width:600px;margin:0 auto 2rem}
+.tags{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.tag{padding:.4rem 1rem;border-radius:20px;font-size:.8rem;font-weight:600;border:1px solid var(--border);background:var(--glass)}
+.tag.purple{border-color:rgba(124,58,237,.4);color:var(--accent2)}
+.tag.cyan{border-color:rgba(6,182,212,.4);color:var(--cyan2)}
+.tag.green{border-color:rgba(16,185,129,.4);color:var(--green2)}
+.tag.pink{border-color:rgba(236,72,153,.4);color:var(--pink2)}
+.tag.orange{border-color:rgba(245,158,11,.4);color:var(--orange2)}
+
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-bottom:3rem}
+.toc-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-decoration:none;transition:.3s;display:block;position:relative;overflow:hidden}
+.toc-card:hover{border-color:rgba(124,58,237,.35);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.toc-card .num{font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:.4rem;text-transform:uppercase}
+.toc-card h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.toc-card p{font-size:.82rem;color:var(--text3);line-height:1.6;margin:0}
+.toc-card .icon-bg{position:absolute;right:-10px;bottom:-10px;font-size:4rem;opacity:.04;font-weight:900;color:#d0c5b6c6}
+
+.toc-card.c-purple .num{color:var(--accent2)}.toc-card.c-purple:hover{border-color:rgba(124,58,237,.4)}
+.toc-card.c-cyan .num{color:var(--cyan2)}.toc-card.c-cyan:hover{border-color:rgba(6,182,212,.4)}
+.toc-card.c-green .num{color:var(--green2)}.toc-card.c-green:hover{border-color:rgba(16,185,129,.4)}
+.toc-card.c-pink .num{color:var(--pink2)}.toc-card.c-pink:hover{border-color:rgba(236,72,153,.4)}
+.toc-card.c-orange .num{color:var(--orange2)}.toc-card.c-orange:hover{border-color:rgba(245,158,11,.4)}
+</style>
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">DL Study Guide</a>
+</nav>
+
+<main class="page">
+
+<div class="hero">
+  <h1>Deep Learning<br>CNN & RNN</h1>
+  <p class="sub">A comprehensive, visual study guide on neural network architectures, learning algorithms, and practical implementations with TensorFlow</p>
+  <div class="tags">
+    <span class="tag purple">Perceptron</span>
+    <span class="tag purple">MLP</span>
+    <span class="tag cyan">CNN</span>
+    <span class="tag green">RNN</span>
+    <span class="tag pink">LSTM</span>
+    <span class="tag orange">GRU</span>
+  </div>
+</div>
+
+<h2 style="text-align:center;font-size:1.1rem;color:var(--text3);font-weight:500;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase">Table of Contents &mdash; 12 Sections</h2>
+
+<div class="toc">
+
+  <a href="pages/01-perceptron.html" class="toc-card c-purple">
+    <div class="num">Section 01</div>
+    <h3>Perceptron</h3>
+    <p>The simplest neuron &mdash; like a yes/no decision maker. Learn weights, bias, and the step function with an AND gate example.</p>
+    <div class="icon-bg">01</div>
+  </a>
+
+  <a href="pages/02-mlp.html" class="toc-card c-purple">
+    <div class="num">Section 02</div>
+    <h3>Multi-Layer Perceptron</h3>
+    <p>Stack neurons into layers to solve non-linear problems. XOR example shows why we need hidden layers.</p>
+    <div class="icon-bg">02</div>
+  </a>
+
+  <a href="pages/03-forward-prop.html" class="toc-card c-green">
+    <div class="num">Section 03</div>
+    <h3>Forward Propagation</h3>
+    <p>How data flows through the network: input &rarr; weighted sum &rarr; activation &rarr; output. Step-by-step with numbers.</p>
+    <div class="icon-bg">03</div>
+  </a>
+
+  <a href="pages/04-back-prop.html" class="toc-card c-pink">
+    <div class="num">Section 04</div>
+    <h3>Back Propagation</h3>
+    <p>How neural networks learn from mistakes using the chain rule. Manual gradient computation example.</p>
+    <div class="icon-bg">04</div>
+  </a>
+
+  <a href="pages/05-activation.html" class="toc-card c-orange">
+    <div class="num">Section 05</div>
+    <h3>Activation Functions</h3>
+    <p>ReLU, Sigmoid, Tanh, Softmax &mdash; visual graphs, when to use each, and why non-linearity matters.</p>
+    <div class="icon-bg">05</div>
+  </a>
+
+  <a href="pages/06-loss.html" class="toc-card c-purple">
+    <div class="num">Section 06</div>
+    <h3>Loss Functions</h3>
+    <p>MSE, Cross-Entropy, MAE &mdash; how to measure "how wrong" your model is, and which to pick for your task.</p>
+    <div class="icon-bg">06</div>
+  </a>
+
+  <a href="pages/07-cnn.html" class="toc-card c-cyan">
+    <div class="num">Section 07</div>
+    <h3>CNN (Convolutional Neural Network)</h3>
+    <p>Visual convolution filter sliding, pooling, feature maps. Image classification with CIFAR-10 code.</p>
+    <div class="icon-bg">07</div>
+  </a>
+
+  <a href="pages/08-rnn.html" class="toc-card c-green">
+    <div class="num">Section 08</div>
+    <h3>RNN (Recurrent Neural Network)</h3>
+    <p>Process sequences with hidden state memory. Sine wave prediction example and the vanishing gradient problem.</p>
+    <div class="icon-bg">08</div>
+  </a>
+
+  <a href="pages/09-lstm.html" class="toc-card c-pink">
+    <div class="num">Section 09</div>
+    <h3>LSTM (Long Short-Term Memory)</h3>
+    <p>3 gates (forget, input, output) + cell state highway. Sentiment analysis code with IMDB reviews.</p>
+    <div class="icon-bg">09</div>
+  </a>
+
+  <a href="pages/10-gru.html" class="toc-card c-orange">
+    <div class="num">Section 10</div>
+    <h3>GRU (Gated Recurrent Unit)</h3>
+    <p>Simplified LSTM with 2 gates. Faster training, similar accuracy. Time series forecasting example.</p>
+    <div class="icon-bg">10</div>
+  </a>
+
+  <a href="pages/11-comparison.html" class="toc-card c-cyan">
+    <div class="num">Section 11</div>
+    <h3>Architecture Comparison</h3>
+    <p>Side-by-side: RNN vs LSTM vs GRU vs CNN. When to use which, framework recommendations.</p>
+    <div class="icon-bg">11</div>
+  </a>
+
+  <a href="pages/12-projects.html" class="toc-card c-green">
+    <div class="num">Section 12</div>
+    <h3>Complete Projects</h3>
+    <p>Full working examples: Pizza vs Steak CNN classifier, LSTM text generator, and RNN/LSTM/GRU benchmark.</p>
+    <div class="icon-bg">12</div>
+  </a>
+
+</div>
+
+<div style="text-align:center;padding:2rem 0;color:var(--text3);font-size:.8rem">
+  Deep Learning Study Guide &mdash; CNN & RNN &mdash; &copy; 2026<br>
+  Created by <a href="https://github.com/apollosoftdev" target="_blank" style="color: #fff;">ApexSpire</a>
+</div>
+
+</main>
+</body>
+</html>

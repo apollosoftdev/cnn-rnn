@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 - CNN | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.conv-demo{display:flex;gap:2rem;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.conv-grid{display:inline-grid;gap:2px}
+.conv-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;border-radius:4px;font-family:'JetBrains Mono',monospace}
+.conv-cell.input-c{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);color:var(--accent2)}
+.conv-cell.filter-c{background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.4);color:var(--cyan2)}
+.conv-cell.output-c{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:var(--green2)}
+.conv-cell.highlight{background:rgba(245,158,11,.2);border:2px solid var(--orange);color:var(--orange2)}
+.conv-label{text-align:center;font-size:.75rem;color:var(--text3);margin-bottom:.5rem;font-weight:600}
+.conv-op{font-size:1.5rem;color:var(--text3);display:flex;align-items:center;padding-top:1.5rem}
+.pool-demo{display:flex;gap:1.5rem;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.feature-hierarchy{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.feature-box{padding:.75rem 1rem;border-radius:10px;text-align:center;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="06-loss.html" class="nav-btn">&larr; Loss</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="08-rnn.html" class="nav-btn">Next: RNN &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 07</div>
+  <h1>CNN (Convolutional Neural Network)</h1>
+  <p class="lead">CNNs are designed for images. They use small filters that slide across the image to detect patterns &mdash; edges, textures, then objects. This is how computers "see."</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> Imagine looking at a photo through a small magnifying glass. You move it across the image, examining small patches at a time. One pass you find edges, another pass you find colors, another finds shapes. Combining all these "feature maps" tells you what the image contains. That's exactly what CNN filters do &mdash; each filter is a tiny magnifying glass looking for one specific pattern.
+  </div>
+</div>
+
+<!-- Architecture -->
+<div class="block">
+  <h2>Visual: CNN Architecture Overview</h2>
+  <div class="visual">
+    <div class="visual-title">Image flows left to right through the CNN</div>
+    <div class="flow">
+      <div class="flow-box purple-b">
+        <strong>Input Image</strong><br>
+        <small>e.g. 32&times;32&times;3</small><br>
+        <small>(height, width, RGB)</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>Conv2D</strong><br>
+        <small>Slide filters</small><br>
+        <small>Detect features</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box green-b">
+        <strong>MaxPool</strong><br>
+        <small>Shrink size</small><br>
+        <small>Keep important</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>Conv2D</strong><br>
+        <small>More filters</small><br>
+        <small>Deeper features</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box green-b">
+        <strong>MaxPool</strong>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box orange-b">
+        <strong>Flatten</strong><br>
+        <small>2D &rarr; 1D</small>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box pink-b">
+        <strong>Dense</strong><br>
+        <small>Classify!</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature hierarchy -->
+  <h3>What Each Layer Learns</h3>
+  <div class="feature-hierarchy">
+    <div class="feature-box" style="background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.3);color:var(--accent2)">Layer 1<br><small>Edges, lines</small></div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="feature-box" style="background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.3);color:var(--cyan2)">Layer 2<br><small>Textures, corners</small></div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="feature-box" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);color:var(--green2)">Layer 3<br><small>Parts (eyes, wheels)</small></div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="feature-box" style="background:rgba(236,72,153,.08);border-color:rgba(236,72,153,.3);color:var(--pink2)">Layer 4<br><small>Objects (face, car)</small></div>
+  </div>
+</div>
+
+<!-- Convolution Visual -->
+<div class="block">
+  <h2>Visual: How Convolution Works</h2>
+  <p>A 3&times;3 filter slides across the input image. At each position, it multiplies element-wise and sums to produce one number in the output feature map.</p>
+
+  <div class="visual">
+    <div class="visual-title">Convolution: Input &times; Filter = Feature Map</div>
+    <div class="conv-demo">
+      <div>
+        <div class="conv-label">Input Image (5&times;5)</div>
+        <div class="conv-grid" style="grid-template-columns:repeat(5,1fr)">
+          <div class="conv-cell highlight">1</div><div class="conv-cell highlight">0</div><div class="conv-cell highlight">1</div><div class="conv-cell input-c">0</div><div class="conv-cell input-c">0</div>
+          <div class="conv-cell highlight">0</div><div class="conv-cell highlight">1</div><div class="conv-cell highlight">0</div><div class="conv-cell input-c">1</div><div class="conv-cell input-c">0</div>
+          <div class="conv-cell highlight">1</div><div class="conv-cell highlight">1</div><div class="conv-cell highlight">1</div><div class="conv-cell input-c">0</div><div class="conv-cell input-c">1</div>
+          <div class="conv-cell input-c">0</div><div class="conv-cell input-c">0</div><div class="conv-cell input-c">1</div><div class="conv-cell input-c">1</div><div class="conv-cell input-c">0</div>
+          <div class="conv-cell input-c">0</div><div class="conv-cell input-c">1</div><div class="conv-cell input-c">0</div><div class="conv-cell input-c">0</div><div class="conv-cell input-c">1</div>
+        </div>
+      </div>
+      <div class="conv-op">&times;</div>
+      <div>
+        <div class="conv-label">Filter (3&times;3)</div>
+        <div class="conv-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="conv-cell filter-c">1</div><div class="conv-cell filter-c">0</div><div class="conv-cell filter-c">1</div>
+          <div class="conv-cell filter-c">0</div><div class="conv-cell filter-c">1</div><div class="conv-cell filter-c">0</div>
+          <div class="conv-cell filter-c">1</div><div class="conv-cell filter-c">0</div><div class="conv-cell filter-c">1</div>
+        </div>
+      </div>
+      <div class="conv-op">=</div>
+      <div>
+        <div class="conv-label">Output (3&times;3)</div>
+        <div class="conv-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="conv-cell output-c" style="font-weight:800">4</div><div class="conv-cell output-c">2</div><div class="conv-cell output-c">3</div>
+          <div class="conv-cell output-c">2</div><div class="conv-cell output-c">4</div><div class="conv-cell output-c">1</div>
+          <div class="conv-cell output-c">2</div><div class="conv-cell output-c">3</div><div class="conv-cell output-c">3</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-top:1rem">
+      <strong>Highlighted region:</strong> 1&times;1 + 0&times;0 + 1&times;1 + 0&times;0 + 1&times;1 + 0&times;0 + 1&times;1 + 1&times;0 + 1&times;1 = <strong>4</strong>
+    </p>
+  </div>
+</div>
+
+<!-- MaxPooling Visual -->
+<div class="block">
+  <h2>Visual: How MaxPooling Works</h2>
+  <p>MaxPooling takes a 2&times;2 window and keeps only the <strong>maximum value</strong>. This shrinks the image by half while preserving the strongest features.</p>
+
+  <div class="visual">
+    <div class="visual-title">MaxPool 2&times;2: Keep the max from each 2&times;2 region</div>
+    <div class="pool-demo">
+      <div>
+        <div class="conv-label">Input (4&times;4)</div>
+        <div class="conv-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="conv-cell input-c" style="background:rgba(245,158,11,.2);border-color:var(--orange)"><strong>6</strong></div><div class="conv-cell input-c">2</div><div class="conv-cell input-c">3</div><div class="conv-cell input-c" style="background:rgba(245,158,11,.2);border-color:var(--orange)"><strong>8</strong></div>
+          <div class="conv-cell input-c">1</div><div class="conv-cell input-c">4</div><div class="conv-cell input-c">5</div><div class="conv-cell input-c">1</div>
+          <div class="conv-cell input-c">3</div><div class="conv-cell input-c" style="background:rgba(245,158,11,.2);border-color:var(--orange)"><strong>7</strong></div><div class="conv-cell input-c" style="background:rgba(245,158,11,.2);border-color:var(--orange)"><strong>9</strong></div><div class="conv-cell input-c">2</div>
+          <div class="conv-cell input-c">0</div><div class="conv-cell input-c">5</div><div class="conv-cell input-c">4</div><div class="conv-cell input-c">6</div>
+        </div>
+      </div>
+      <div class="conv-op">&rarr;</div>
+      <div>
+        <div class="conv-label">Output (2&times;2)</div>
+        <div class="conv-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="conv-cell output-c"><strong>6</strong></div><div class="conv-cell output-c"><strong>8</strong></div>
+          <div class="conv-cell output-c"><strong>7</strong></div><div class="conv-cell output-c"><strong>9</strong></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-top:1rem">
+      Size reduced from 4&times;4 to 2&times;2 (75% smaller!) but strongest features preserved.
+    </p>
+  </div>
+</div>
+
+<!-- Key Concepts -->
+<div class="block">
+  <h2>CNN Key Concepts</h2>
+  <div class="cards">
+    <div class="card hl-cyan">
+      <h4>Conv2D (Convolution Layer)</h4>
+      <p>Slides small filters across the image. Each filter detects ONE type of pattern (e.g., vertical edges). <strong>32 filters = 32 different patterns detected</strong>. Output = stack of feature maps.</p>
+    </div>
+    <div class="card hl-green">
+      <h4>MaxPooling2D</h4>
+      <p>Shrinks the feature map by keeping only the max value in each 2&times;2 region. <strong>Reduces computation</strong> and makes the network care about "is this feature somewhere nearby?" not exact position.</p>
+    </div>
+    <div class="card hl-orange">
+      <h4>Flatten</h4>
+      <p>Converts 2D feature maps (e.g., 6&times;6&times;64) into a 1D vector (2304 numbers). Required before Dense layers, which expect flat input.</p>
+    </div>
+    <div class="card hl-purple">
+      <h4>Parameter Sharing</h4>
+      <p>The SAME filter is used everywhere across the image. A cat-ear detector works whether the cat is top-left or bottom-right. This makes CNNs very <strong>efficient</strong> compared to fully-connected networks.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code: CIFAR-10 Image Classifier</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build a CNN that classifies images into 10 categories (airplane, car, bird, cat, deer, dog, frog, horse, ship, truck) using the built-in <strong>CIFAR-10 dataset</strong> (60,000 tiny 32&times;32 color images).
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>07_cnn_cifar10.py</span></div>
+    <pre><code><span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Import what we need</span>
+<span class="cm"># ============================================================</span>
+<span class="kw">import</span> tensorflow <span class="kw">as</span> tf
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential         <span class="cm"># build model layer-by-layer</span>
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> (
+    Conv2D,         <span class="cm"># convolution layer - detects features in images</span>
+    MaxPooling2D,   <span class="cm"># shrinks feature maps, keeps strongest signals</span>
+    Flatten,        <span class="cm"># converts 2D feature maps to 1D for classification</span>
+    Dense,          <span class="cm"># regular fully-connected layer</span>
+    Dropout,        <span class="cm"># randomly disables neurons during training to prevent overfitting</span>
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Load and prepare data</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># CIFAR-10: 50,000 training + 10,000 test images</span>
+<span class="cm"># Each image: 32 pixels wide, 32 pixels tall, 3 color channels (RGB)</span>
+(X_train, y_train), (X_test, y_test) = tf.keras.datasets.cifar10.load_data()
+
+<span class="cm"># Normalize pixel values: change range from 0-255 to 0-1</span>
+<span class="cm"># Why? Smaller numbers make the network train faster and more stable</span>
+<span class="cm"># Before: pixel = 178 (brightness). After: pixel = 0.698</span>
+X_train = X_train / <span class="num">255.0</span>
+X_test = X_test / <span class="num">255.0</span>
+
+<span class="cm"># Class names for human-readable output</span>
+class_names = [<span class="str">'airplane'</span>, <span class="str">'car'</span>, <span class="str">'bird'</span>, <span class="str">'cat'</span>, <span class="str">'deer'</span>,
+               <span class="str">'dog'</span>, <span class="str">'frog'</span>, <span class="str">'horse'</span>, <span class="str">'ship'</span>, <span class="str">'truck'</span>]
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build CNN model</span>
+<span class="cm"># ============================================================</span>
+model = Sequential([
+
+    <span class="cm"># --- BLOCK 1: First convolution + pooling ---</span>
+    <span class="cm"># Conv2D(32, (3,3)) means:</span>
+    <span class="cm">#   32 = number of filters (32 different pattern detectors)</span>
+    <span class="cm">#   (3,3) = filter size (3x3 pixel window)</span>
+    <span class="cm">#   activation='relu' = zero out negative values</span>
+    <span class="cm">#   input_shape = (32, 32, 3) = image dimensions (height, width, RGB)</span>
+    <span class="cm"># Output: 30x30x32 (slightly smaller because filter doesn't go past edges)</span>
+    Conv2D(<span class="num">32</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>, input_shape=(<span class="num">32</span>,<span class="num">32</span>,<span class="num">3</span>)),
+
+    <span class="cm"># MaxPooling2D((2,2)) shrinks each dimension by half</span>
+    <span class="cm"># 30x30 -> 15x15 (keeps max value in each 2x2 area)</span>
+    MaxPooling2D((<span class="num">2</span>,<span class="num">2</span>)),
+
+    <span class="cm"># --- BLOCK 2: Deeper features ---</span>
+    <span class="cm"># 64 filters now - detecting more complex patterns</span>
+    <span class="cm"># Output: 13x13 -> MaxPool -> 6x6</span>
+    Conv2D(<span class="num">64</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>),
+    MaxPooling2D((<span class="num">2</span>,<span class="num">2</span>)),
+
+    <span class="cm"># --- BLOCK 3: Even deeper features ---</span>
+    <span class="cm"># Now detecting high-level features: parts of objects</span>
+    Conv2D(<span class="num">64</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>),
+
+    <span class="cm"># --- CLASSIFICATION HEAD ---</span>
+    <span class="cm"># Flatten: convert 4x4x64 = 1024 numbers into a single row</span>
+    Flatten(),
+
+    <span class="cm"># Dense(64): fully-connected layer combines all features</span>
+    Dense(<span class="num">64</span>, activation=<span class="str">'relu'</span>),
+
+    <span class="cm"># Dropout(0.5): randomly turn off 50% of neurons during training</span>
+    <span class="cm"># This prevents the network from memorizing training data</span>
+    Dropout(<span class="num">0.5</span>),
+
+    <span class="cm"># Dense(10): 10 outputs for 10 classes, softmax gives probabilities</span>
+    <span class="cm"># Example output: [0.01, 0.02, 0.85, 0.01, ...] = 85% bird</span>
+    Dense(<span class="num">10</span>, activation=<span class="str">'softmax'</span>),
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Compile - set up training configuration</span>
+<span class="cm"># ============================================================</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,                          <span class="cm"># Adam: smart learning rate</span>
+    loss=<span class="str">'sparse_categorical_crossentropy'</span>,    <span class="cm"># for integer labels (0-9)</span>
+    metrics=[<span class="str">'accuracy'</span>],                      <span class="cm"># track % correct</span>
+)
+
+<span class="cm"># Print model architecture summary</span>
+model.summary()
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Train the model</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># epochs=10: go through all 50,000 training images 10 times</span>
+<span class="cm"># batch_size=64: process 64 images at once (faster than one-by-one)</span>
+<span class="cm"># validation_data: check accuracy on test data after each epoch</span>
+history = model.fit(
+    X_train, y_train,
+    epochs=<span class="num">10</span>,
+    batch_size=<span class="num">64</span>,
+    validation_data=(X_test, y_test)
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 6: Evaluate on test data</span>
+<span class="cm"># ============================================================</span>
+test_loss, test_acc = model.evaluate(X_test, y_test, verbose=<span class="num">0</span>)
+<span class="bi">print</span>(<span class="str">f"\nTest accuracy: {test_acc:.2%}"</span>)
+<span class="cm"># Expected: ~70% with this simple model (no data augmentation)</span>
+<span class="cm"># Adding augmentation + more layers can reach 90%+</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">ARCHITECTURE SUMMARY</span>
+    <strong>What happens to the image at each stage:</strong><br>
+    Input: 32&times;32&times;3 (3072 values) &rarr; Conv+Pool: 15&times;15&times;32 &rarr; Conv+Pool: 6&times;6&times;64 &rarr; Conv: 4&times;4&times;64 &rarr; Flatten: 1024 &rarr; Dense: 64 &rarr; Output: 10 probabilities<br><br>
+    The image starts large with raw pixel colors, and the CNN progressively extracts <strong>fewer but more meaningful features</strong> until it can classify the object.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="06-loss.html">&larr; Loss Functions</a>
+  <a href="08-rnn.html">Next: RNN &rarr;</a>
+</div>
+</main>
+</body>
+</html>

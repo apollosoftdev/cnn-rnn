@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 - RNN | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.rnn-unrolled{display:flex;align-items:flex-start;justify-content:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.rnn-step{display:flex;flex-direction:column;align-items:center;gap:.4rem;min-width:100px}
+.rnn-cell{width:70px;height:70px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;border:2px solid;gap:.1rem}
+.rnn-cell.active{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.5);color:var(--green2)}
+.rnn-input{font-size:.75rem;color:var(--accent2);font-weight:600}
+.rnn-output{font-size:.75rem;color:var(--pink2);font-weight:600}
+.rnn-hidden-arrow{color:var(--orange2);font-size:1.2rem;font-weight:bold}
+.rnn-label{font-size:.65rem;color:var(--text3);text-align:center;max-width:90px}
+</style>
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="07-cnn.html" class="nav-btn">&larr; CNN</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="09-lstm.html" class="nav-btn">Next: LSTM &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 08</div>
+  <h1>RNN (Recurrent Neural Network)</h1>
+  <p class="lead">RNNs process <strong>sequences</strong> &mdash; text, time series, audio. They have a "memory" (hidden state) that carries information from previous steps to the next, letting them understand context and order.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> Reading a sentence word by word. When you read "The cat sat on the ___", you predict "mat" because you <strong>remember the previous words</strong>. An RNN does the same: at each word, it updates its memory of what it has read so far and uses that memory to understand the next word. CNNs see everything at once (like a photo), RNNs process things step by step (like reading).
+  </div>
+</div>
+
+<!-- CNN vs RNN -->
+<div class="block">
+  <h2>CNN vs RNN: Different Data, Different Tools</h2>
+  <div class="cards">
+    <div class="card hl-cyan">
+      <h4>CNN = Spatial Data</h4>
+      <p>Processes <strong>grids</strong> (images). All pixels processed at once. No memory between different images. Great for: photos, X-rays, satellite images.</p>
+    </div>
+    <div class="card hl-green">
+      <h4>RNN = Sequential Data</h4>
+      <p>Processes <strong>sequences</strong> (one step at a time). Keeps memory between steps. Order matters. Great for: text, speech, stock prices, music.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Unrolled RNN visual -->
+<div class="block">
+  <h2>Visual: RNN Unrolled Over Time</h2>
+  <p>An RNN is <strong>the same cell reused at each time step</strong>. The hidden state h passes from one step to the next, carrying "memory."</p>
+
+  <div class="visual">
+    <div class="visual-title">RNN processing the sentence "I love deep learning"</div>
+    <div class="rnn-unrolled">
+      <div class="rnn-step">
+        <div class="rnn-input">&uarr; x0 = "I"</div>
+        <div class="rnn-cell active">
+          <span>RNN</span>
+          <span>Cell</span>
+        </div>
+        <div class="rnn-output">&darr; y0</div>
+        <div class="rnn-label">h0: "someone"</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:.5rem"><div class="rnn-hidden-arrow">&xrarr; h0</div></div>
+      <div class="rnn-step">
+        <div class="rnn-input">&uarr; x1 = "love"</div>
+        <div class="rnn-cell active">
+          <span>RNN</span>
+          <span>Cell</span>
+        </div>
+        <div class="rnn-output">&darr; y1</div>
+        <div class="rnn-label">h1: "someone loves"</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:.5rem"><div class="rnn-hidden-arrow">&xrarr; h1</div></div>
+      <div class="rnn-step">
+        <div class="rnn-input">&uarr; x2 = "deep"</div>
+        <div class="rnn-cell active">
+          <span>RNN</span>
+          <span>Cell</span>
+        </div>
+        <div class="rnn-output">&darr; y2</div>
+        <div class="rnn-label">h2: "loves deep..."</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:.5rem"><div class="rnn-hidden-arrow">&xrarr; h2</div></div>
+      <div class="rnn-step">
+        <div class="rnn-input">&uarr; x3 = "learning"</div>
+        <div class="rnn-cell active">
+          <span>RNN</span>
+          <span>Cell</span>
+        </div>
+        <div class="rnn-output">&darr; y3</div>
+        <div class="rnn-label">h3: "loves DL"</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-top:.5rem">
+      Same RNN cell, same weights &mdash; just reused at each time step. Hidden state h carries memory forward.
+    </p>
+  </div>
+
+  <div class="formula">h<sub>t</sub> = tanh(W<sub>xh</sub> &middot; x<sub>t</sub> + W<sub>hh</sub> &middot; h<sub>t-1</sub> + b)</div>
+  <p style="text-align:center;font-size:.85rem;color:var(--text3)">New memory = tanh( current input + previous memory )</p>
+</div>
+
+<!-- Vanishing Gradient -->
+<div class="block">
+  <h2>The Problem: Vanishing Gradient</h2>
+  <div class="analogy">
+    <div class="analogy-icon">&#x26a0;&#xfe0f;</div>
+    <div class="analogy-text">
+      <strong>The "Telephone Game" Problem:</strong> In a long chain of people whispering, the message gets distorted by the end. In a long RNN sequence, gradients get <strong>multiplied many times</strong> during backpropagation. They either shrink to near-zero (vanishing) or explode to infinity. This means RNNs <strong>cannot learn long-term dependencies</strong> (e.g., connecting a word to something 50 words earlier).<br><br>
+      <strong>Solution?</strong> LSTM and GRU architectures were invented to solve this exact problem (next sections).
+    </div>
+  </div>
+</div>
+
+<!-- Sequence Types -->
+<div class="block">
+  <h2>RNN Sequence Types</h2>
+  <div class="cards">
+    <div class="card hl-purple">
+      <h4>Many-to-One</h4>
+      <p>Read entire sequence &rarr; produce single output.<br><strong>Example:</strong> Read a movie review &rarr; "positive" or "negative"<br><strong>Use:</strong> Sentiment analysis, classification</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>One-to-Many</h4>
+      <p>Single input &rarr; produce a sequence.<br><strong>Example:</strong> Image &rarr; "A cat sitting on a mat"<br><strong>Use:</strong> Image captioning, music generation</p>
+    </div>
+    <div class="card hl-green">
+      <h4>Many-to-Many</h4>
+      <p>Sequence in &rarr; sequence out.<br><strong>Example:</strong> "Hello" &rarr; "Bonjour"<br><strong>Use:</strong> Translation, speech-to-text</p>
+    </div>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code: Sine Wave Prediction with RNN</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Teach an RNN to predict the next value in a sine wave. Given the last 10 data points, predict what comes next. This is a simple <strong>time series prediction</strong> task &mdash; the same principle used for stock prices and weather forecasting.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>08_rnn_sine.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> SimpleRNN, Dense
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Generate sine wave data</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Create 1000 points of a sine wave (like a smooth wave pattern)</span>
+<span class="cm"># This is our "time series" - values that change over time</span>
+t = np.linspace(<span class="num">0</span>, <span class="num">100</span>, <span class="num">1000</span>)  <span class="cm"># 1000 evenly spaced points from 0 to 100</span>
+data = np.sin(t)                  <span class="cm"># sine of each point: smooth wave between -1 and 1</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Create training sequences</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># We want the RNN to learn: given 10 past values, predict the next one</span>
+<span class="cm"># So we create sliding windows of 10 consecutive values</span>
+
+seq_len = <span class="num">10</span>  <span class="cm"># number of past values to look at</span>
+X = []  <span class="cm"># input sequences (10 past values each)</span>
+y = []  <span class="cm"># target values (the 11th value we want to predict)</span>
+
+<span class="cm"># Slide a window of size 10 across the data:</span>
+<span class="cm"># Window 1: data[0:10]  -> predict data[10]</span>
+<span class="cm"># Window 2: data[1:11]  -> predict data[11]</span>
+<span class="cm"># Window 3: data[2:12]  -> predict data[12]  ...and so on</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(data) - seq_len):
+    X.append(data[i : i + seq_len])    <span class="cm"># 10 consecutive values</span>
+    y.append(data[i + seq_len])        <span class="cm"># the value right after</span>
+
+<span class="cm"># Convert to numpy arrays and reshape for RNN</span>
+<span class="cm"># RNN expects shape: (num_samples, timesteps, features)</span>
+<span class="cm"># We have 990 samples, each with 10 timesteps, 1 feature per step</span>
+X = np.array(X).reshape(-<span class="num">1</span>, seq_len, <span class="num">1</span>)  <span class="cm"># shape: (990, 10, 1)</span>
+y = np.array(y)                            <span class="cm"># shape: (990,)</span>
+
+<span class="bi">print</span>(<span class="str">f"Training data: {X.shape[0]} samples"</span>)
+<span class="bi">print</span>(<span class="str">f"Each sample: {X.shape[1]} timesteps, {X.shape[2]} feature"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build SimpleRNN model</span>
+<span class="cm"># ============================================================</span>
+model = Sequential([
+    <span class="cm"># SimpleRNN: basic recurrent layer</span>
+    <span class="cm">#   32 = number of hidden units (memory capacity)</span>
+    <span class="cm">#   activation='tanh' = standard RNN activation (range -1 to 1)</span>
+    <span class="cm">#   input_shape = (10 timesteps, 1 feature per step)</span>
+    <span class="cm"># The RNN processes all 10 timesteps one by one,</span>
+    <span class="cm"># updating its hidden state at each step</span>
+    SimpleRNN(<span class="num">32</span>, activation=<span class="str">'tanh'</span>, input_shape=(seq_len, <span class="num">1</span>)),
+
+    <span class="cm"># Dense(1): single output neuron to predict one number</span>
+    <span class="cm"># No activation (linear) because we're predicting a continuous value</span>
+    Dense(<span class="num">1</span>),
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Compile and train</span>
+<span class="cm"># ============================================================</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,  <span class="cm"># Adam optimizer adjusts learning rate automatically</span>
+    loss=<span class="str">'mse'</span>,       <span class="cm"># Mean Squared Error - good for predicting numbers</span>
+)
+
+<span class="cm"># Train for 20 epochs (20 passes through all training data)</span>
+<span class="cm"># batch_size=32: process 32 sequences at a time (faster)</span>
+model.fit(X, y, epochs=<span class="num">20</span>, batch_size=<span class="num">32</span>, verbose=<span class="num">1</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Test prediction</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Take the last 10 values from our data and predict what comes next</span>
+test_input = data[-seq_len:].reshape(<span class="num">1</span>, seq_len, <span class="num">1</span>)
+prediction = model.predict(test_input, verbose=<span class="num">0</span>)
+
+<span class="bi">print</span>(<span class="str">f"\nLast 10 values: {data[-seq_len:].round(3)}"</span>)
+<span class="bi">print</span>(<span class="str">f"Predicted next:  {prediction[0][0]:.4f}"</span>)
+<span class="bi">print</span>(<span class="str">f"Actual next:     {np.sin(t[-1] + (t[1]-t[0])):.4f}"</span>)
+<span class="cm"># The prediction should be very close to the actual value!</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">KEY INSIGHT</span>
+    The RNN learns to <strong>recognize the sine wave pattern</strong> from 10 past points. It learns that values go up, reach a peak, come back down, go negative, then repeat. This same principle works for stock prices (more complex patterns), weather forecasting, and any time-dependent data.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="07-cnn.html">&larr; CNN</a>
+  <a href="09-lstm.html">Next: LSTM &rarr;</a>
+</div>
+</main>
+</body>
+</html>

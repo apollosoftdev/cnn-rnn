@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 - Perceptron | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="02-mlp.html" class="nav-btn">Next: MLP &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<!-- Header -->
+<div class="section-header">
+  <div class="section-num">Section 01</div>
+  <h1>Perceptron</h1>
+  <p class="lead">The simplest neural network &mdash; a single neuron that makes a yes/no decision by weighing evidence. It is the fundamental building block of ALL deep learning.</p>
+</div>
+
+<!-- Real-world analogy -->
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> Think of a perceptron like deciding whether to go outside. You check: Is the weather nice? (input 1) Do I have free time? (input 2). Each factor has importance (weight). If the total score passes your threshold, you go out (output = 1). Otherwise, you stay in (output = 0).
+  </div>
+</div>
+
+<!-- Visual Diagram: Single Neuron -->
+<div class="block">
+  <h2>Visual: How a Single Neuron Works</h2>
+
+  <div class="visual">
+    <div class="visual-title">Perceptron Architecture</div>
+    <div class="nn-diagram">
+      <div class="nn-layer">
+        <div class="nn-layer-label">Inputs</div>
+        <div class="neuron purple">x1</div>
+        <div class="neuron purple">x2</div>
+        <div class="neuron purple">x3</div>
+      </div>
+      <div class="nn-arrow">
+        <span>&xrarr;</span>
+        <small>w1, w2, w3</small>
+        <small>(weights)</small>
+      </div>
+      <div class="nn-layer">
+        <div class="nn-layer-label">Sum + Activation</div>
+        <div class="neuron cyan" style="width:80px;height:80px;font-size:.75rem;border-radius:50%">
+          &Sigma; + f(z)
+        </div>
+      </div>
+      <div class="nn-arrow">
+        <span>&xrarr;</span>
+        <small>0 or 1</small>
+      </div>
+      <div class="nn-layer">
+        <div class="nn-layer-label">Output</div>
+        <div class="neuron green">y</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula">y = step( w1&middot;x1 + w2&middot;x2 + w3&middot;x3 + bias )</div>
+  <p style="text-align:center;font-size:.85rem;color:var(--text3)">If the weighted sum &ge; 0, output 1 (yes). Otherwise, output 0 (no).</p>
+</div>
+
+<!-- Key Concepts -->
+<div class="block">
+  <h2>Key Concepts</h2>
+  <div class="cards">
+    <div class="card hl-purple">
+      <h4>Inputs & Weights</h4>
+      <p>Each input x<sub>i</sub> has a weight w<sub>i</sub> that represents its importance. <strong>Higher weight = more influence</strong> on the decision.</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>Bias</h4>
+      <p>The bias b shifts the decision boundary. Think of it as the neuron's <strong>default tendency</strong> &mdash; how easy it is to activate even without strong inputs.</p>
+    </div>
+    <div class="card hl-green">
+      <h4>Step Function</h4>
+      <p>The activation: if weighted sum &ge; 0 &rarr; output 1. Otherwise &rarr; output 0. This creates a <strong>binary classifier</strong> (yes/no).</p>
+    </div>
+    <div class="card hl-pink">
+      <h4>Limitation</h4>
+      <p>A single perceptron can only draw a <strong>straight line</strong> to separate data. It can learn AND, OR, but <strong>NOT XOR</strong> (which needs curves).</p>
+    </div>
+  </div>
+</div>
+
+<!-- Visual: What it CAN and CANNOT do -->
+<div class="block">
+  <h2>Visual: What Perceptron Can & Cannot Solve</h2>
+  <div class="cards">
+    <div class="card hl-green">
+      <h4>AND Gate (CAN solve)</h4>
+      <div class="table-wrap" style="margin:.5rem 0">
+        <table>
+          <tr><th>x1</th><th>x2</th><th>Output</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td><strong style="color:var(--green2)">1</strong></td></tr>
+        </table>
+      </div>
+      <p>Only 1 when BOTH inputs are 1. A straight line can separate the "1" from the "0"s.</p>
+    </div>
+    <div class="card hl-pink">
+      <h4>XOR Gate (CANNOT solve)</h4>
+      <div class="table-wrap" style="margin:.5rem 0">
+        <table>
+          <tr><th>x1</th><th>x2</th><th>Output</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td><strong style="color:var(--pink2)">1</strong></td></tr>
+          <tr><td>1</td><td>0</td><td><strong style="color:var(--pink2)">1</strong></td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+      </div>
+      <p>The "1"s are diagonal &mdash; no single straight line can separate them. Need MLP!</p>
+    </div>
+  </div>
+</div>
+
+<!-- Learning Rule -->
+<div class="block">
+  <h2>How the Perceptron Learns</h2>
+  <div class="visual">
+    <div class="visual-title">Training Loop</div>
+    <div class="flow">
+      <div class="flow-box purple-b">Feed input</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">Calculate output</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box pink-b">Compare with correct answer</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box green-b">Adjust weights</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box orange-b">Repeat!</div>
+    </div>
+  </div>
+  <div class="formula">w<sub>new</sub> = w<sub>old</sub> + learning_rate &times; (correct_answer - prediction) &times; input</div>
+  <p>If prediction is wrong: weights shift to fix the error. If correct: weights stay the same (error = 0).</p>
+</div>
+
+<!-- Code Example with heavy annotations -->
+<div class="block">
+  <h2>Code Example: AND Gate Perceptron</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build a perceptron from scratch that learns the AND gate: output 1 only when BOTH inputs are 1. We will use <strong>numpy</strong> only &mdash; no deep learning framework needed for this simple neuron.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python</span><span>01_perceptron_and.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="cm"># numpy is a math library for arrays and matrix operations</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Define the Perceptron class</span>
+<span class="cm"># ============================================================</span>
+<span class="kw">class</span> <span class="cls">Perceptron</span>:
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>, learning_rate=<span class="num">0.1</span>, epochs=<span class="num">10</span>):
+        <span class="cm"># learning_rate: how big each weight adjustment is (0.1 = small steps)</span>
+        <span class="cm"># epochs: how many times we loop through ALL training data</span>
+        <span class="bi">self</span>.lr = learning_rate
+        <span class="bi">self</span>.epochs = epochs
+
+    <span class="kw">def</span> <span class="fn">fit</span>(<span class="bi">self</span>, X, y):
+        <span class="cm"># X = input data (4 samples, 2 features each)</span>
+        <span class="cm"># y = correct answers (what the output SHOULD be)</span>
+
+        <span class="cm"># Start with all weights = 0 (we know nothing yet)</span>
+        <span class="bi">self</span>.weights = np.zeros(X.shape[<span class="num">1</span>])  <span class="cm"># [0.0, 0.0] for 2 inputs</span>
+        <span class="bi">self</span>.bias = <span class="num">0</span>                          <span class="cm"># bias also starts at 0</span>
+
+        <span class="cm"># Train: repeat the learning process 'epochs' times</span>
+        <span class="kw">for</span> epoch <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">self</span>.epochs):
+            <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="bi">zip</span>(X, y):  <span class="cm"># loop each training sample</span>
+
+                <span class="cm"># Make a prediction with current weights</span>
+                prediction = <span class="bi">self</span>.predict(xi)
+
+                <span class="cm"># How wrong are we? (error = correct - predicted)</span>
+                <span class="cm"># If correct: error=0, weights don't change</span>
+                <span class="cm"># If wrong:   error=+1 or -1, weights adjust</span>
+                error = yi - prediction
+
+                <span class="cm"># Adjust weights: push them toward correct answer</span>
+                <span class="bi">self</span>.weights += <span class="bi">self</span>.lr * error * xi
+                <span class="bi">self</span>.bias += <span class="bi">self</span>.lr * error
+
+    <span class="kw">def</span> <span class="fn">predict</span>(<span class="bi">self</span>, x):
+        <span class="cm"># Step 1: weighted sum = (w1*x1) + (w2*x2) + bias</span>
+        weighted_sum = np.dot(x, <span class="bi">self</span>.weights) + <span class="bi">self</span>.bias
+
+        <span class="cm"># Step 2: step function - if sum >= 0 return 1, else return 0</span>
+        <span class="kw">return</span> <span class="num">1</span> <span class="kw">if</span> weighted_sum >= <span class="num">0</span> <span class="kw">else</span> <span class="num">0</span>
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Prepare training data for AND gate</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># 4 possible input combinations for 2 binary inputs</span>
+X = np.array([
+    [<span class="num">0</span>, <span class="num">0</span>],  <span class="cm"># both off</span>
+    [<span class="num">0</span>, <span class="num">1</span>],  <span class="cm"># first off, second on</span>
+    [<span class="num">1</span>, <span class="num">0</span>],  <span class="cm"># first on, second off</span>
+    [<span class="num">1</span>, <span class="num">1</span>],  <span class="cm"># both on</span>
+])
+
+<span class="cm"># AND gate: output 1 ONLY when both inputs are 1</span>
+y = np.array([<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>])
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Create perceptron and train it</span>
+<span class="cm"># ============================================================</span>
+model = Perceptron(learning_rate=<span class="num">0.1</span>, epochs=<span class="num">10</span>)
+model.fit(X, y)  <span class="cm"># the perceptron learns the AND pattern</span>
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Test - does it work?</span>
+<span class="cm"># ============================================================</span>
+<span class="bi">print</span>(<span class="str">"AND Gate Results:"</span>)
+<span class="kw">for</span> xi <span class="kw">in</span> X:
+    result = model.predict(xi)
+    <span class="bi">print</span>(<span class="str">f"  Input: {xi} => Output: {result}"</span>)
+
+<span class="cm"># Expected output:</span>
+<span class="cm">#   Input: [0 0] => Output: 0  (correct!)</span>
+<span class="cm">#   Input: [0 1] => Output: 0  (correct!)</span>
+<span class="cm">#   Input: [1 0] => Output: 0  (correct!)</span>
+<span class="cm">#   Input: [1 1] => Output: 1  (correct!)</span>
+
+<span class="cm"># Show what the perceptron learned:</span>
+<span class="bi">print</span>(<span class="str">f"\nLearned weights: {model.weights}"</span>)
+<span class="bi">print</span>(<span class="str">f"Learned bias:    {model.bias}"</span>)
+<span class="cm"># weights ~ [0.1, 0.1], bias ~ -0.1</span>
+<span class="cm"># Meaning: both inputs matter equally, and you need</span>
+<span class="cm"># both to overcome the negative bias threshold</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">HOW IT WORKS</span>
+    <strong>Line by line:</strong><br>
+    1. We start with weights = [0, 0] and bias = 0 (knowing nothing)<br>
+    2. For each training example, we predict and check the error<br>
+    3. If wrong: error &ne; 0, so weights shift toward the correct answer<br>
+    4. After ~10 loops through all 4 examples, the weights converge<br>
+    5. Final weights create a line that separates [1,1] from all others
+  </div>
+</div>
+
+<!-- Page Navigation -->
+<div class="page-nav">
+  <a href="../index.html">&larr; Table of Contents</a>
+  <a href="02-mlp.html">Next: Multi-Layer Perceptron &rarr;</a>
+</div>
+
+</main>
+</body>
+</html>

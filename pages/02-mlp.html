@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 - Multi-Layer Perceptron | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="01-perceptron.html" class="nav-btn">&larr; Perceptron</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="03-forward-prop.html" class="nav-btn">Next: Forward Prop &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 02</div>
+  <h1>Multi-Layer Perceptron (MLP)</h1>
+  <p class="lead">Stack multiple neurons into layers to solve complex, non-linear problems. This is the foundation of all modern deep learning architectures.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> A single perceptron is like one person making a decision. An MLP is like a <strong>committee</strong>: the first group of people (hidden layer) each examines the problem from a different angle, then passes their opinions to a final decision maker (output layer) who combines everything.
+  </div>
+</div>
+
+<!-- Visual: MLP Architecture -->
+<div class="block">
+  <h2>Visual: MLP Architecture</h2>
+  <div class="visual">
+    <div class="visual-title">2-Input &rarr; 4-Hidden &rarr; 1-Output Network</div>
+    <div class="nn-diagram">
+      <div class="nn-layer">
+        <div class="nn-layer-label">Input Layer</div>
+        <div class="neuron purple">x1</div>
+        <div class="neuron purple">x2</div>
+      </div>
+      <div class="nn-arrow">
+        <span>&xrarr;</span>
+        <small>weights</small>
+      </div>
+      <div class="nn-layer">
+        <div class="nn-layer-label">Hidden Layer (ReLU)</div>
+        <div class="neuron cyan">h1</div>
+        <div class="neuron cyan">h2</div>
+        <div class="neuron cyan">h3</div>
+        <div class="neuron cyan">h4</div>
+      </div>
+      <div class="nn-arrow">
+        <span>&xrarr;</span>
+        <small>weights</small>
+      </div>
+      <div class="nn-layer">
+        <div class="nn-layer-label">Output (Sigmoid)</div>
+        <div class="neuron green">y</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:var(--text3);margin-top:1rem">Every neuron in one layer connects to EVERY neuron in the next layer (fully connected)</p>
+  </div>
+</div>
+
+<!-- Why we need MLP -->
+<div class="block">
+  <h2>Why Do We Need Multiple Layers?</h2>
+  <div class="cards">
+    <div class="card hl-pink">
+      <h4>Problem: Single Perceptron Fails at XOR</h4>
+      <p>XOR outputs 1 when inputs differ (0,1 or 1,0). The "1" points are <strong>diagonally opposite</strong> &mdash; you can't draw ONE straight line to separate them.</p>
+    </div>
+    <div class="card hl-green">
+      <h4>Solution: Hidden Layer</h4>
+      <p>Hidden neurons each draw their own line. Combined, they create a <strong>non-linear boundary</strong> that wraps around the XOR pattern. More neurons = more complex shapes.</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>Universal Approximation Theorem</h4>
+      <p>With enough hidden neurons and a non-linear activation function, an MLP can learn <strong>ANY pattern</strong> in data. This is the mathematical foundation of deep learning.</p>
+    </div>
+    <div class="card hl-purple">
+      <h4>Non-Linear Activation is Key</h4>
+      <p>Without activation functions, stacking 100 layers still equals ONE linear layer. <strong>ReLU/Sigmoid</strong> add the "bending" that lets networks learn curves.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Visual: XOR problem -->
+<div class="block">
+  <h2>Visual: How MLP Solves XOR</h2>
+  <div class="visual">
+    <div class="visual-title">Step-by-Step XOR Solution</div>
+    <div class="flow">
+      <div class="flow-box purple-b">
+        <strong>Input</strong><br>
+        (0,1) (1,0) &rarr; 1<br>
+        (0,0) (1,1) &rarr; 0
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>Hidden Neuron 1</strong><br>
+        Learns: "at least one is ON"<br>
+        (like OR gate)
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>Hidden Neuron 2</strong><br>
+        Learns: "both are ON"<br>
+        (like AND gate)
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box green-b">
+        <strong>Output</strong><br>
+        Combines: OR minus AND<br>
+        = XOR!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code Example: Solving XOR with MLP</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build an MLP using <strong>TensorFlow/Keras</strong> to solve XOR &mdash; the problem a single perceptron cannot solve. We use 1 hidden layer with 8 neurons.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>02_mlp_xor.py</span></div>
+    <pre><code><span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Import libraries</span>
+<span class="cm"># ============================================================</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np                         <span class="cm"># math library</span>
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential     <span class="cm"># stack layers one by one</span>
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> Dense   <span class="cm"># fully-connected layer</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Prepare XOR training data</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># XOR truth table: output 1 when inputs DIFFER</span>
+X = np.array([
+    [<span class="num">0</span>, <span class="num">0</span>],  <span class="cm"># same   => 0</span>
+    [<span class="num">0</span>, <span class="num">1</span>],  <span class="cm"># differ => 1</span>
+    [<span class="num">1</span>, <span class="num">0</span>],  <span class="cm"># differ => 1</span>
+    [<span class="num">1</span>, <span class="num">1</span>],  <span class="cm"># same   => 0</span>
+])
+y = np.array([
+    [<span class="num">0</span>],      <span class="cm"># expected output for [0,0]</span>
+    [<span class="num">1</span>],      <span class="cm"># expected output for [0,1]</span>
+    [<span class="num">1</span>],      <span class="cm"># expected output for [1,0]</span>
+    [<span class="num">0</span>],      <span class="cm"># expected output for [1,1]</span>
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build the MLP model</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Sequential = layers stacked in order, data flows top to bottom</span>
+model = Sequential([
+
+    <span class="cm"># HIDDEN LAYER: 8 neurons, ReLU activation</span>
+    <span class="cm"># - input_shape=(2,) means 2 input features (x1, x2)</span>
+    <span class="cm"># - 8 neurons = 8 different "perspectives" on the data</span>
+    <span class="cm"># - ReLU: if value > 0, keep it. If <= 0, make it 0.</span>
+    <span class="cm">#   This adds the non-linearity we need!</span>
+    Dense(<span class="num">8</span>, activation=<span class="str">'relu'</span>, input_shape=(<span class="num">2</span>,)),
+
+    <span class="cm"># OUTPUT LAYER: 1 neuron, Sigmoid activation</span>
+    <span class="cm"># - 1 neuron because we have 1 output (0 or 1)</span>
+    <span class="cm"># - Sigmoid squashes output to range (0, 1)</span>
+    <span class="cm">#   so we can read it as a probability</span>
+    Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>),
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Compile - configure HOW the model learns</span>
+<span class="cm"># ============================================================</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,              <span class="cm"># Adam = smart weight updater</span>
+                                    <span class="cm"># (adjusts learning rate automatically)</span>
+    loss=<span class="str">'binary_crossentropy'</span>,    <span class="cm"># loss function for 0/1 classification</span>
+                                    <span class="cm"># measures how wrong predictions are</span>
+    metrics=[<span class="str">'accuracy'</span>],          <span class="cm"># also track % correct</span>
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Train - the model learns by repeating 500 times</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># epochs=500: go through all 4 training samples 500 times</span>
+<span class="cm"># verbose=0: don't print progress (set to 1 to see training)</span>
+model.fit(X, y, epochs=<span class="num">500</span>, verbose=<span class="num">0</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 6: Test - check if it learned XOR correctly</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># model.predict() returns probabilities like [0.02], [0.97]</span>
+<span class="cm"># We round to get clean 0 or 1</span>
+raw_predictions = model.predict(X, verbose=<span class="num">0</span>)
+predictions = (raw_predictions > <span class="num">0.5</span>).astype(<span class="bi">int</span>)
+
+<span class="bi">print</span>(<span class="str">"XOR Results:"</span>)
+<span class="kw">for</span> xi, prob, pred <span class="kw">in</span> <span class="bi">zip</span>(X, raw_predictions, predictions):
+    <span class="bi">print</span>(<span class="str">f"  Input: {xi} => Prob: {prob[0]:.3f} => Output: {pred[0]}"</span>)
+
+<span class="cm"># Expected output:</span>
+<span class="cm">#   Input: [0 0] => Prob: 0.023 => Output: 0  (correct!)</span>
+<span class="cm">#   Input: [0 1] => Prob: 0.981 => Output: 1  (correct!)</span>
+<span class="cm">#   Input: [1 0] => Prob: 0.976 => Output: 1  (correct!)</span>
+<span class="cm">#   Input: [1 1] => Prob: 0.031 => Output: 0  (correct!)</span>
+
+<span class="cm"># Show model architecture</span>
+model.summary()
+<span class="cm"># Layer          | Output Shape | Params</span>
+<span class="cm"># dense (hidden) | (None, 8)    | 24     (2 inputs x 8 neurons + 8 biases)</span>
+<span class="cm"># dense (output) | (None, 1)    | 9      (8 inputs x 1 neuron + 1 bias)</span>
+<span class="cm"># Total: 33 trainable parameters</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">KEY INSIGHT</span>
+    The hidden layer with 8 ReLU neurons creates <strong>8 different linear boundaries</strong>. The output layer combines these to form a non-linear region that correctly classifies XOR. Without the hidden layer (using just 1 layer), it would fail &mdash; just like the single perceptron.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="01-perceptron.html">&larr; Perceptron</a>
+  <a href="03-forward-prop.html">Next: Forward Propagation &rarr;</a>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 - Architecture Comparison | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="10-gru.html" class="nav-btn">&larr; GRU</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="12-projects.html" class="nav-btn">Next: Projects &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 11</div>
+  <h1>Architecture Comparison</h1>
+  <p class="lead">A side-by-side comparison of all architectures covered in this guide. Use this as a quick reference to decide which architecture fits your problem.</p>
+</div>
+
+<!-- Main comparison table -->
+<div class="block">
+  <h2>Full Comparison Table</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th><span class="badge badge-purple">Perceptron</span></th>
+        <th><span class="badge badge-purple">MLP</span></th>
+        <th><span class="badge badge-cyan">CNN</span></th>
+        <th><span class="badge badge-green">RNN</span></th>
+        <th><span class="badge badge-pink">LSTM</span></th>
+        <th><span class="badge badge-orange">GRU</span></th>
+      </tr>
+      <tr>
+        <td><strong>Data type</strong></td>
+        <td>Tabular</td>
+        <td>Tabular</td>
+        <td>Spatial (images)</td>
+        <td>Sequential</td>
+        <td>Sequential</td>
+        <td>Sequential</td>
+      </tr>
+      <tr>
+        <td><strong>Layers</strong></td>
+        <td>1 (single neuron)</td>
+        <td>2+ fully-connected</td>
+        <td>Conv + Pool + Dense</td>
+        <td>Recurrent</td>
+        <td>LSTM cells</td>
+        <td>GRU cells</td>
+      </tr>
+      <tr>
+        <td><strong>Memory</strong></td>
+        <td>None</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Short-term only</td>
+        <td>Long + short-term</td>
+        <td>Long + short-term</td>
+      </tr>
+      <tr>
+        <td><strong>Gates</strong></td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>3 (forget, input, output)</td>
+        <td>2 (reset, update)</td>
+      </tr>
+      <tr>
+        <td><strong>Parameters</strong></td>
+        <td>Minimal</td>
+        <td>Many (all connected)</td>
+        <td>Few (shared filters)</td>
+        <td>Few</td>
+        <td>Many (~4x RNN)</td>
+        <td>Moderate (~3x RNN)</td>
+      </tr>
+      <tr>
+        <td><strong>Training speed</strong></td>
+        <td>Instant</td>
+        <td>Fast</td>
+        <td>Fast (parallelizable)</td>
+        <td>Fast</td>
+        <td>Slow</td>
+        <td>Moderate</td>
+      </tr>
+      <tr>
+        <td><strong>Long sequences</strong></td>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td>Poor (&lt;10 steps)</td>
+        <td>Excellent (100+)</td>
+        <td>Good (50-100)</td>
+      </tr>
+      <tr>
+        <td><strong>Best for</strong></td>
+        <td>Learning concepts</td>
+        <td>Tabular data</td>
+        <td>Images</td>
+        <td>Short sequences</td>
+        <td>Long text, speech</td>
+        <td>Efficient sequences</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- Decision Flowchart -->
+<div class="block">
+  <h2>Visual: Which Architecture Should I Use?</h2>
+  <div class="visual">
+    <div class="visual-title">Decision Flowchart</div>
+    <div class="flow">
+      <div class="flow-box purple-b"><strong>What is your data?</strong></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1rem">
+      <div style="text-align:center">
+        <div class="flow-box cyan-b" style="display:inline-block;margin-bottom:.5rem"><strong>Images / Video Frames</strong></div><br>
+        <span style="color:var(--text3)">&darr;</span><br>
+        <div class="flow-box cyan-b" style="display:inline-block"><strong>Use CNN</strong></div>
+      </div>
+      <div style="text-align:center">
+        <div class="flow-box green-b" style="display:inline-block;margin-bottom:.5rem"><strong>Text / Time Series / Audio</strong></div><br>
+        <span style="color:var(--text3)">&darr; Is the sequence long (&gt;20 steps)?</span><br>
+        <div style="display:flex;gap:1rem;justify-content:center;margin-top:.5rem">
+          <div style="text-align:center">
+            <span style="font-size:.8rem;color:var(--text3)">Yes</span><br>
+            <div class="flow-box pink-b" style="display:inline-block"><strong>LSTM</strong><br><small>or GRU if speed matters</small></div>
+          </div>
+          <div style="text-align:center">
+            <span style="font-size:.8rem;color:var(--text3)">No</span><br>
+            <div class="flow-box green-b" style="display:inline-block"><strong>Simple RNN</strong><br><small>or GRU</small></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div class="flow-box purple-b" style="display:inline-block;margin-bottom:.5rem"><strong>Tabular / Structured</strong></div><br>
+        <span style="color:var(--text3)">&darr;</span><br>
+        <div class="flow-box purple-b" style="display:inline-block"><strong>Use MLP</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Framework comparison -->
+<div class="block">
+  <h2>Framework Comparison</h2>
+  <div class="cards">
+    <div class="card hl-cyan">
+      <h4>TensorFlow / Keras</h4>
+      <p><strong>Best for:</strong> Beginners, production, mobile<br>
+      <strong>Strengths:</strong> Simple Sequential API, TFLite for mobile, TF Serving for deployment, large ecosystem, Google support<br>
+      <strong>Code style:</strong> model = Sequential([...]) &mdash; declarative<br>
+      <span class="badge badge-cyan">Recommended for this study</span></p>
+    </div>
+    <div class="card hl-purple">
+      <h4>PyTorch</h4>
+      <p><strong>Best for:</strong> Research, custom architectures<br>
+      <strong>Strengths:</strong> Dynamic computation graphs, Pythonic, easy debugging, dominant in academia<br>
+      <strong>Code style:</strong> class Model(nn.Module) &mdash; imperative<br>
+      <span class="badge badge-purple">Recommended for research</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- Summary cards -->
+<div class="block">
+  <h2>Quick Summary of Everything</h2>
+  <div class="cards">
+    <div class="card hl-purple">
+      <h4>Foundations</h4>
+      <ul>
+        <li><strong>Perceptron:</strong> 1 neuron, linear boundary, learns AND/OR</li>
+        <li><strong>MLP:</strong> Multiple layers, solves XOR, universal approximator</li>
+        <li><strong>Forward Prop:</strong> Input &rarr; Wx+b &rarr; activation &rarr; output</li>
+        <li><strong>Backprop:</strong> Chain rule computes gradients &rarr; gradient descent updates weights</li>
+      </ul>
+    </div>
+    <div class="card hl-cyan">
+      <h4>Functions</h4>
+      <ul>
+        <li><strong>Activation:</strong> ReLU (hidden), Sigmoid (binary), Softmax (multi-class), Tanh (RNN)</li>
+        <li><strong>Loss:</strong> MSE (regression), Cross-Entropy (classification)</li>
+        <li><strong>Optimizer:</strong> Adam (best default choice)</li>
+      </ul>
+    </div>
+    <div class="card hl-green">
+      <h4>Architectures</h4>
+      <ul>
+        <li><strong>CNN:</strong> Filters slide over images &rarr; feature maps &rarr; classification</li>
+        <li><strong>RNN:</strong> Hidden state carries memory through time steps</li>
+        <li><strong>LSTM:</strong> 3 gates + cell state &rarr; long-term memory</li>
+        <li><strong>GRU:</strong> 2 gates &rarr; simpler, faster, similar performance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin:2rem 0">
+  <h3 style="color:var(--text2);font-weight:400">References</h3>
+  <ul style="list-style:none;margin:1rem 0;text-align:left;display:inline-block">
+    <li style="margin-bottom:.5rem"><span class="badge badge-green">Ref</span> <a href="https://www.geeksforgeeks.org/machine-learning/introduction-to-recurrent-neural-network/" style="color:var(--cyan2)">GeeksforGeeks - Introduction to RNN</a></li>
+    <li style="margin-bottom:.5rem"><span class="badge badge-green">Ref</span> <a href="https://blog.gopenai.com/comparing-rnn-lstm-gru-and-transformer-12dd8c134255" style="color:var(--cyan2)">GopenAI - Comparing RNN, LSTM, GRU and Transformer</a></li>
+    <li style="margin-bottom:.5rem"><span class="badge badge-green">Ref</span> <a href="https://abhi-fullstackdeveloper.medium.com/building-a-pizza-vs-steak-image-classifier-using-tensorflow-end-to-end-cnn-project-f86660b963fc" style="color:var(--cyan2)">Medium - Pizza vs Steak CNN with TensorFlow</a></li>
+    <li style="margin-bottom:.5rem"><span class="badge badge-purple">Docs</span> <a href="https://www.tensorflow.org/tutorials/images/cnn" style="color:var(--cyan2)">TensorFlow Official CNN Tutorial</a></li>
+    <li style="margin-bottom:.5rem"><span class="badge badge-purple">Docs</span> <a href="https://www.geeksforgeeks.org/deep-learning/rnn-vs-lstm-vs-gru-vs-transformers/" style="color:var(--cyan2)">GeeksforGeeks - RNN vs LSTM vs GRU</a></li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="10-gru.html">&larr; GRU</a>
+  <a href="12-projects.html">Next: Complete Projects &rarr;</a>
+</div>
+</main>
+</body>
+</html>

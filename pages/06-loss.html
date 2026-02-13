@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 - Loss Functions | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="05-activation.html" class="nav-btn">&larr; Activation</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="07-cnn.html" class="nav-btn">Next: CNN &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 06</div>
+  <h1>Loss Functions</h1>
+  <p class="lead">The loss function is the network's "report card" &mdash; it measures how wrong the prediction is. Training = minimizing this number. Choose the right loss for your task.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> You throw a dart at a target. The <strong>loss = distance from bullseye</strong>. The dartboard doesn't care how you throw &mdash; it just tells you how far off you are. Your job (backpropagation) is to adjust your throwing technique to get closer. Different games (regression vs classification) use different ways to measure "how far off."
+  </div>
+</div>
+
+<!-- Visual comparison -->
+<div class="block">
+  <h2>The 3 Most Important Loss Functions</h2>
+
+  <div class="cards">
+    <div class="card hl-purple">
+      <h4>MSE (Mean Squared Error)</h4>
+      <div class="formula" style="font-size:.82rem">L = (1/n) &Sigma; (y<sub>true</sub> - y<sub>predicted</sub>)&sup2;</div>
+      <p><strong>In English:</strong> Take the difference between correct and predicted, square it (to make all errors positive and punish big errors more), then average.</p>
+      <h4 style="color:var(--green2)">Example:</h4>
+      <p>Predicting house price: true = $300K, predicted = $280K<br>
+      Loss = (300 - 280)&sup2; = 400<br>
+      If predicted = $310K: Loss = (300 - 310)&sup2; = 100 (closer = lower loss)</p>
+      <p><span class="badge badge-purple">Use for:</span> Regression (predicting numbers: price, temperature, score)</p>
+    </div>
+
+    <div class="card hl-cyan">
+      <h4>Binary Cross-Entropy</h4>
+      <div class="formula" style="font-size:.82rem">L = -[y&middot;log(y&#770;) + (1-y)&middot;log(1-y&#770;)]</div>
+      <p><strong>In English:</strong> If the correct answer is 1, penalize low predictions. If correct is 0, penalize high predictions. Uses logarithm to <strong>heavily punish confident wrong answers</strong>.</p>
+      <h4 style="color:var(--green2)">Example:</h4>
+      <p>Is it a cat? True = 1 (yes), Predicted = 0.9 (90% sure yes)<br>
+      Loss = -log(0.9) = 0.105 (small loss, good!)<br>
+      If Predicted = 0.1 (10% sure): Loss = -log(0.1) = 2.303 (big loss, very wrong!)</p>
+      <p><span class="badge badge-cyan">Use for:</span> Binary classification (cat/dog, spam/not spam, yes/no)</p>
+    </div>
+
+    <div class="card hl-green">
+      <h4>Categorical Cross-Entropy</h4>
+      <div class="formula" style="font-size:.82rem">L = -&Sigma; y<sub>i</sub> &middot; log(y&#770;<sub>i</sub>)</div>
+      <p><strong>In English:</strong> Same idea as binary cross-entropy, but for multiple classes. Only the correct class contributes to the loss. Penalizes low probability for the right answer.</p>
+      <h4 style="color:var(--green2)">Example:</h4>
+      <p>True: Cat (class 0). Predicted: [0.7, 0.2, 0.1] (cat, dog, bird)<br>
+      Loss = -log(0.7) = 0.357 (decent)<br>
+      If predicted [0.1, 0.8, 0.1]: Loss = -log(0.1) = 2.303 (terrible!)</p>
+      <p><span class="badge badge-green">Use for:</span> Multi-class classification (cat/dog/bird, digit 0-9)</p>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Reference -->
+<div class="block">
+  <h2>Quick Reference: Which Loss + Activation Combo?</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Task Type</th><th>Loss Function</th><th>Output Activation</th><th>Example</th></tr>
+      <tr>
+        <td><strong>Regression</strong><br><small>Predict a number</small></td>
+        <td><span class="badge badge-purple">MSE</span> or MAE</td>
+        <td>None (Linear)</td>
+        <td>House price, temperature</td>
+      </tr>
+      <tr>
+        <td><strong>Binary Classification</strong><br><small>Yes or No</small></td>
+        <td><span class="badge badge-cyan">Binary Cross-Entropy</span></td>
+        <td>Sigmoid</td>
+        <td>Spam/not spam, cat/dog</td>
+      </tr>
+      <tr>
+        <td><strong>Multi-class</strong><br><small>Pick one of N</small></td>
+        <td><span class="badge badge-green">Categorical Cross-Entropy</span></td>
+        <td>Softmax</td>
+        <td>Digit 0-9, animal species</td>
+      </tr>
+      <tr>
+        <td><strong>Multi-label</strong><br><small>Multiple tags</small></td>
+        <td><span class="badge badge-cyan">Binary Cross-Entropy</span> (per label)</td>
+        <td>Sigmoid (per output)</td>
+        <td>Photo tags: sunset, beach, people</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">TIP</span>
+    In TensorFlow/Keras, use <strong>'sparse_categorical_crossentropy'</strong> when your labels are integers (0, 1, 2...) and <strong>'categorical_crossentropy'</strong> when labels are one-hot encoded ([1,0,0], [0,1,0]...). They compute the same thing, just different input format.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="05-activation.html">&larr; Activation Functions</a>
+  <a href="07-cnn.html">Next: CNN &rarr;</a>
+</div>
+</main>
+</body>
+</html>

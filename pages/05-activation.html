@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 - Activation Functions | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.graph-bar{display:flex;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+.graph-bar .label{width:60px;text-align:right;color:var(--text3);flex-shrink:0}
+.graph-bar .bar{height:24px;border-radius:4px;display:flex;align-items:center;padding:0 .5rem;font-size:.7rem;font-weight:600;color:#fff;min-width:30px;transition:width .5s}
+.graph-bar .val{color:var(--text3);font-size:.75rem;margin-left:.3rem}
+</style>
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="04-back-prop.html" class="nav-btn">&larr; Backprop</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="06-loss.html" class="nav-btn">Next: Loss &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 05</div>
+  <h1>Activation Functions</h1>
+  <p class="lead">Activation functions add "bending" to neural networks. Without them, even 100 layers would just be a straight line. They are what make deep learning "deep."</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> Imagine mixing paint colors. Mixing red and blue gives you purple &mdash; a <strong>new color</strong> that neither had alone. Activation functions are the "mixing" step. Without them, adding more layers is like adding more red &mdash; you just get a brighter red, never purple. Activation functions let layers create entirely new patterns.
+  </div>
+</div>
+
+<!-- Visual: All activation functions -->
+<div class="block">
+  <h2>The 5 Most Important Activation Functions</h2>
+
+  <div class="cards">
+    <div class="card hl-green">
+      <h4>ReLU (Rectified Linear Unit)</h4>
+      <p><strong>Formula:</strong> f(z) = max(0, z)<br><strong>In English:</strong> If positive, keep it. If negative, make it 0.<br><strong>Range:</strong> [0, &infin;)</p>
+      <div class="visual" style="padding:1rem;margin:.75rem 0">
+        <div class="graph-bar"><span class="label">z = -3</span><div class="bar" style="width:0px;background:var(--text3)"></div><span class="val">0</span></div>
+        <div class="graph-bar"><span class="label">z = -1</span><div class="bar" style="width:0px;background:var(--text3)"></div><span class="val">0</span></div>
+        <div class="graph-bar"><span class="label">z = 0</span><div class="bar" style="width:0px;background:var(--text3)"></div><span class="val">0</span></div>
+        <div class="graph-bar"><span class="label">z = 1</span><div class="bar" style="width:60px;background:var(--green)">1.0</div></div>
+        <div class="graph-bar"><span class="label">z = 3</span><div class="bar" style="width:180px;background:var(--green)">3.0</div></div>
+      </div>
+      <p><span class="badge badge-green">Most Popular</span> Default choice for hidden layers in CNN and MLP. Fast to compute.</p>
+    </div>
+
+    <div class="card hl-purple">
+      <h4>Sigmoid</h4>
+      <p><strong>Formula:</strong> f(z) = 1 / (1 + e<sup>-z</sup>)<br><strong>In English:</strong> Squash any number to between 0 and 1.<br><strong>Range:</strong> (0, 1)</p>
+      <div class="visual" style="padding:1rem;margin:.75rem 0">
+        <div class="graph-bar"><span class="label">z = -3</span><div class="bar" style="width:18px;background:var(--accent)">0.05</div></div>
+        <div class="graph-bar"><span class="label">z = -1</span><div class="bar" style="width:54px;background:var(--accent)">0.27</div></div>
+        <div class="graph-bar"><span class="label">z = 0</span><div class="bar" style="width:100px;background:var(--accent)">0.50</div></div>
+        <div class="graph-bar"><span class="label">z = 1</span><div class="bar" style="width:146px;background:var(--accent)">0.73</div></div>
+        <div class="graph-bar"><span class="label">z = 3</span><div class="bar" style="width:190px;background:var(--accent)">0.95</div></div>
+      </div>
+      <p><span class="badge badge-purple">Binary Output</span> Use for output layer in binary classification (yes/no, cat/dog).</p>
+    </div>
+
+    <div class="card hl-cyan">
+      <h4>Tanh (Hyperbolic Tangent)</h4>
+      <p><strong>Formula:</strong> f(z) = (e<sup>z</sup> - e<sup>-z</sup>) / (e<sup>z</sup> + e<sup>-z</sup>)<br><strong>In English:</strong> Like sigmoid but centered at 0. Range: (-1, +1).<br><strong>Range:</strong> (-1, 1)</p>
+      <div class="visual" style="padding:1rem;margin:.75rem 0">
+        <div class="graph-bar"><span class="label">z = -3</span><div class="bar" style="width:10px;background:var(--pink)"></div><span class="val">-0.99</span></div>
+        <div class="graph-bar"><span class="label">z = -1</span><div class="bar" style="width:30px;background:var(--pink)"></div><span class="val">-0.76</span></div>
+        <div class="graph-bar"><span class="label">z = 0</span><div class="bar" style="width:0px;background:var(--text3)"></div><span class="val">0.00</span></div>
+        <div class="graph-bar"><span class="label">z = 1</span><div class="bar" style="width:120px;background:var(--cyan)">0.76</div></div>
+        <div class="graph-bar"><span class="label">z = 3</span><div class="bar" style="width:190px;background:var(--cyan)">0.99</div></div>
+      </div>
+      <p><span class="badge badge-cyan">RNN Default</span> Used in RNN hidden layers because zero-centered output works better for sequences.</p>
+    </div>
+
+    <div class="card hl-orange">
+      <h4>Softmax</h4>
+      <p><strong>Formula:</strong> f(z<sub>i</sub>) = e<sup>z<sub>i</sub></sup> / &Sigma;e<sup>z<sub>j</sub></sup><br><strong>In English:</strong> Convert a list of numbers into probabilities that sum to 1.<br><strong>Range:</strong> (0, 1), all outputs sum to 1.0</p>
+      <div class="visual" style="padding:1rem;margin:.75rem 0">
+        <p style="font-size:.82rem;color:var(--text3);margin-bottom:.5rem">Input: [2.0, 1.0, 0.5] &rarr; Softmax:</p>
+        <div class="graph-bar"><span class="label">Cat</span><div class="bar" style="width:190px;background:var(--orange)">0.59 (59%)</div></div>
+        <div class="graph-bar"><span class="label">Dog</span><div class="bar" style="width:88px;background:var(--orange)">0.27</div></div>
+        <div class="graph-bar"><span class="label">Bird</span><div class="bar" style="width:44px;background:var(--orange)">0.13</div></div>
+      </div>
+      <p><span class="badge badge-orange">Multi-class</span> Use for output layer when you have 3+ categories (cat/dog/bird).</p>
+    </div>
+
+    <div class="card hl-pink">
+      <h4>Leaky ReLU</h4>
+      <p><strong>Formula:</strong> f(z) = max(0.01z, z)<br><strong>In English:</strong> Like ReLU, but instead of 0 for negatives, use a tiny slope (0.01).<br><strong>Range:</strong> (-&infin;, &infin;)</p>
+      <div class="visual" style="padding:1rem;margin:.75rem 0">
+        <div class="graph-bar"><span class="label">z = -3</span><div class="bar" style="width:6px;background:var(--pink)"></div><span class="val">-0.03</span></div>
+        <div class="graph-bar"><span class="label">z = 0</span><div class="bar" style="width:0px;background:var(--text3)"></div><span class="val">0.00</span></div>
+        <div class="graph-bar"><span class="label">z = 3</span><div class="bar" style="width:180px;background:var(--green)">3.0</div></div>
+      </div>
+      <p><span class="badge badge-pink">Fixes Dying ReLU</span> When regular ReLU neurons "die" (always output 0), Leaky ReLU keeps a small signal alive.</p>
+    </div>
+  </div>
+</div>
+
+<!-- When to use which -->
+<div class="block">
+  <h2>Quick Reference: When to Use Which?</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Where in the network?</th><th>Best activation</th><th>Why?</th></tr>
+      <tr><td>Hidden layers (CNN, MLP)</td><td><span class="badge badge-green">ReLU</span></td><td>Fast, works well in most cases, no vanishing gradient</td></tr>
+      <tr><td>Hidden layers (RNN)</td><td><span class="badge badge-cyan">Tanh</span></td><td>Zero-centered output, bounded range prevents explosion</td></tr>
+      <tr><td>Output: binary (yes/no)</td><td><span class="badge badge-purple">Sigmoid</span></td><td>Outputs probability 0-1 for one class</td></tr>
+      <tr><td>Output: multi-class</td><td><span class="badge badge-orange">Softmax</span></td><td>Outputs probability distribution across all classes</td></tr>
+      <tr><td>LSTM / GRU gates</td><td><span class="badge badge-purple">Sigmoid</span></td><td>Gate values must be 0-1 (0=closed, 1=open)</td></tr>
+      <tr><td>Output: regression</td><td><span class="badge badge-cyan">None (Linear)</span></td><td>No squashing needed, output can be any number</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="04-back-prop.html">&larr; Back Propagation</a>
+  <a href="06-loss.html">Next: Loss Functions &rarr;</a>
+</div>
+</main>
+</body>
+</html>

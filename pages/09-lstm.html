@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 - LSTM | DL Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">DL Study Guide</a>
+  <div class="nav-right">
+    <a href="08-rnn.html" class="nav-btn">&larr; RNN</a>
+    <a href="../index.html" class="nav-btn">All Sections</a>
+    <a href="10-gru.html" class="nav-btn">Next: GRU &rarr;</a>
+  </div>
+</nav>
+
+<main class="page">
+
+<div class="section-header">
+  <div class="section-num">Section 09</div>
+  <h1>LSTM (Long Short-Term Memory)</h1>
+  <p class="lead">LSTM solves the RNN vanishing gradient problem using 3 gates that carefully control what to <strong>remember</strong>, what to <strong>forget</strong>, and what to <strong>output</strong>. It can learn patterns in very long sequences.</p>
+</div>
+
+<div class="analogy">
+  <div class="analogy-icon">&#x1f4a1;</div>
+  <div class="analogy-text">
+    <strong>Real-World Analogy:</strong> Imagine your brain while reading a novel. You have <strong>long-term memory</strong> (cell state) storing the main plot and characters. You have <strong>3 mental processes</strong>: (1) <strong>Forget gate</strong> &mdash; "that minor character from chapter 2 is no longer relevant, forget it." (2) <strong>Input gate</strong> &mdash; "this new plot twist is important, store it!" (3) <strong>Output gate</strong> &mdash; "to understand this sentence, I need to recall who the villain is." These gates let LSTM handle 100+ step sequences where basic RNN fails.
+  </div>
+</div>
+
+<!-- Gate Diagram -->
+<div class="block">
+  <h2>Visual: LSTM's 3 Gates + Cell State</h2>
+
+  <div class="visual">
+    <div class="visual-title">Information flow inside one LSTM cell</div>
+    <div class="gate-diagram">
+      <p style="font-size:.85rem;color:var(--text2);margin-bottom:.5rem">
+        <strong style="color:var(--cyan2)">Cell State (C<sub>t</sub>)</strong> = long-term memory highway &mdash; information flows with minimal changes
+      </p>
+      <div class="gate-row">
+        <div class="gate-box forget">
+          <strong>Forget Gate</strong>
+          <div class="gate-label">f = &sigma;(W&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label">Outputs 0-1 for each memory slot</div>
+          <div class="gate-label" style="color:var(--pink2)">0 = forget | 1 = keep</div>
+        </div>
+        <div class="gate-connector">&rarr;</div>
+        <div class="gate-box input">
+          <strong>Input Gate</strong>
+          <div class="gate-label">i = &sigma;(W&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label">C&#771; = tanh(W&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label" style="color:var(--accent2)">Select new info to store</div>
+        </div>
+        <div class="gate-connector">&rarr;</div>
+        <div class="gate-box cell">
+          <strong>Cell State Update</strong>
+          <div class="gate-label">C<sub>t</sub> = f &times; C<sub>t-1</sub> + i &times; C&#771;</div>
+          <div class="gate-label" style="color:var(--cyan2)">Old memory &times; forget + new info</div>
+        </div>
+        <div class="gate-connector">&rarr;</div>
+        <div class="gate-box output">
+          <strong>Output Gate</strong>
+          <div class="gate-label">o = &sigma;(W&middot;[h<sub>t-1</sub>, x<sub>t</sub>])</div>
+          <div class="gate-label">h<sub>t</sub> = o &times; tanh(C<sub>t</sub>)</div>
+          <div class="gate-label" style="color:var(--green2)">What to expose as output</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gate Explanations -->
+<div class="block">
+  <h2>Each Gate Explained Simply</h2>
+  <div class="cards">
+    <div class="card hl-pink">
+      <h4>Forget Gate: "What to erase?"</h4>
+      <p><strong>Question it answers:</strong> "From everything I remember, what is no longer useful?"<br><br>
+      <strong>How:</strong> Sigmoid outputs a value 0-1 for each memory slot. 0 means "completely erase this memory." 1 means "keep it perfectly."<br><br>
+      <strong>Example:</strong> Reading a story, switching to a new chapter with new characters. Forget gate = 0 for old character details, 1 for the main plot.</p>
+    </div>
+    <div class="card hl-purple">
+      <h4>Input Gate: "What to store?"</h4>
+      <p><strong>Question it answers:</strong> "From the current input, what is worth remembering?"<br><br>
+      <strong>How:</strong> Two parts work together: (1) Sigmoid selects WHICH memories to update. (2) Tanh creates candidate new values to add.<br><br>
+      <strong>Example:</strong> A new important character appears. Input gate = 1 for "store their name and role."</p>
+    </div>
+    <div class="card hl-green">
+      <h4>Output Gate: "What to tell?"</h4>
+      <p><strong>Question it answers:</strong> "From all my memories, what is relevant right now?"<br><br>
+      <strong>How:</strong> Sigmoid selects which parts of the cell state to expose. The hidden state h<sub>t</sub> (short-term output) is this filtered version of long-term memory.<br><br>
+      <strong>Example:</strong> When asked "who is the villain?", output gate focuses on villain-related memories, not everything.</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>Cell State: "The memory highway"</h4>
+      <p><strong>What it is:</strong> A separate memory channel that runs through all time steps.<br><br>
+      <strong>Why it works:</strong> Information can travel 100+ steps with only multiply-and-add operations (no squashing functions). This is why gradients don't vanish &mdash; the highway has a clear path.<br><br>
+      <strong>Key insight:</strong> This is the main difference from basic RNN. RNN only has hidden state; LSTM adds this protected memory lane.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LSTM vs RNN -->
+<div class="block">
+  <h2>Why LSTM Beats Basic RNN</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Aspect</th><th>Basic RNN</th><th>LSTM</th></tr>
+      <tr><td><strong>Memory type</strong></td><td>Hidden state only (short-term)</td><td>Hidden state + Cell state (long-term)</td></tr>
+      <tr><td><strong>Gates</strong></td><td>None &mdash; everything mixed together</td><td>3 gates control information flow precisely</td></tr>
+      <tr><td><strong>Long sequences</strong></td><td>Fails after ~10 steps</td><td>Works for 100+ steps</td></tr>
+      <tr><td><strong>Gradient flow</strong></td><td>Vanishes during backprop</td><td>Cell state highway preserves gradients</td></tr>
+      <tr><td><strong>Parameters</strong></td><td>Fewer (simpler)</td><td>~4x more (3 gates + cell state)</td></tr>
+      <tr><td><strong>Training speed</strong></td><td>Fast</td><td>Slower (more computation per step)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Code -->
+<div class="block">
+  <h2>Code: IMDB Movie Review Sentiment Analysis</h2>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build an LSTM model that reads movie reviews and predicts whether they are <strong>positive or negative</strong>. This is a <strong>Many-to-One</strong> task: read a full review (sequence of words) &rarr; output one label (positive/negative). We use the built-in IMDB dataset with 25,000 training reviews.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>09_lstm_sentiment.py</span></div>
+    <pre><code><span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> Embedding, LSTM, Dense, Dropout
+<span class="kw">from</span> tensorflow.keras.datasets <span class="kw">import</span> imdb
+<span class="kw">from</span> tensorflow.keras.preprocessing.sequence <span class="kw">import</span> pad_sequences
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Load IMDB dataset</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># vocab_size = 10000: only use the 10,000 most common words</span>
+<span class="cm"># Each review is already converted to a list of numbers (word IDs)</span>
+<span class="cm"># Example: "this movie was great" -> [11, 17, 12, 204]</span>
+vocab_size = <span class="num">10000</span>
+(X_train, y_train), (X_test, y_test) = imdb.load_data(num_words=vocab_size)
+
+<span class="bi">print</span>(<span class="str">f"Training reviews: {len(X_train)}"</span>)      <span class="cm"># 25,000</span>
+<span class="bi">print</span>(<span class="str">f"Review lengths vary: {len(X_train[0])} to {len(X_train[1])} words"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Pad sequences to same length</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Problem: reviews have different lengths (100 words vs 500 words)</span>
+<span class="cm"># Solution: make all reviews exactly 200 words</span>
+<span class="cm"># - Short reviews: add zeros at the beginning (padding)</span>
+<span class="cm"># - Long reviews: cut off the beginning (keep last 200 words)</span>
+max_len = <span class="num">200</span>
+X_train = pad_sequences(X_train, maxlen=max_len)  <span class="cm"># shape: (25000, 200)</span>
+X_test = pad_sequences(X_test, maxlen=max_len)    <span class="cm"># shape: (25000, 200)</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build LSTM model</span>
+<span class="cm"># ============================================================</span>
+model = Sequential([
+
+    <span class="cm"># EMBEDDING LAYER: convert word IDs to dense vectors</span>
+    <span class="cm"># Each word ID (e.g., 42) becomes a 128-dimensional vector</span>
+    <span class="cm"># These vectors are LEARNED during training</span>
+    <span class="cm"># Similar words end up with similar vectors (e.g., "great" ~ "awesome")</span>
+    <span class="cm"># vocab_size=10000 words, each becomes a vector of size 128</span>
+    Embedding(vocab_size, <span class="num">128</span>, input_length=max_len),
+
+    <span class="cm"># LSTM LAYER: process the sequence of word vectors</span>
+    <span class="cm"># 64 = number of memory units (capacity of LSTM's brain)</span>
+    <span class="cm"># return_sequences=False: only output the FINAL hidden state</span>
+    <span class="cm">#   (we want one prediction for the whole review, not per word)</span>
+    <span class="cm"># The LSTM reads all 200 word vectors one by one,</span>
+    <span class="cm"># updating its memory at each step, then outputs a summary</span>
+    LSTM(<span class="num">64</span>, return_sequences=<span class="kw">False</span>),
+
+    <span class="cm"># DROPOUT: randomly turn off 50% of neurons during training</span>
+    <span class="cm"># Prevents the model from memorizing training reviews</span>
+    Dropout(<span class="num">0.5</span>),
+
+    <span class="cm"># OUTPUT: 1 neuron with sigmoid activation</span>
+    <span class="cm"># Sigmoid outputs a probability between 0 and 1</span>
+    <span class="cm"># Close to 0 = negative review, close to 1 = positive review</span>
+    Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>),
+])
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Compile and train</span>
+<span class="cm"># ============================================================</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,                 <span class="cm"># smart learning rate adjustment</span>
+    loss=<span class="str">'binary_crossentropy'</span>,       <span class="cm"># binary = positive/negative</span>
+    metrics=[<span class="str">'accuracy'</span>],             <span class="cm"># track % correct</span>
+)
+
+<span class="cm"># Train for 5 epochs</span>
+<span class="cm"># validation_split=0.2: use 20% of training data to check progress</span>
+model.fit(
+    X_train, y_train,
+    epochs=<span class="num">5</span>,
+    batch_size=<span class="num">64</span>,
+    validation_split=<span class="num">0.2</span>,
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Evaluate on test reviews</span>
+<span class="cm"># ============================================================</span>
+test_loss, test_acc = model.evaluate(X_test, y_test, verbose=<span class="num">0</span>)
+<span class="bi">print</span>(<span class="str">f"\nTest accuracy: {test_acc:.2%}"</span>)
+<span class="cm"># Expected: ~85%+ accuracy</span>
+<span class="cm"># The LSTM learned that words like "great", "amazing", "loved"</span>
+<span class="cm"># predict positive reviews, while "terrible", "boring", "waste"</span>
+<span class="cm"># predict negative reviews - AND it understands context!</span></code></pre>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">WHY LSTM WORKS HERE</span>
+    A review like <em>"I thought the movie would be terrible, but it was actually <strong>amazing</strong>"</em> has negative words early and positive words later. A basic word counter would be confused. But LSTM's gates let it <strong>forget the early negative context</strong> and <strong>remember the final positive sentiment</strong>. This is the power of controlled memory.
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="08-rnn.html">&larr; RNN</a>
+  <a href="10-gru.html">Next: GRU &rarr;</a>
+</div>
+</main>
+</body>
+</html>
