@@ -92,6 +92,210 @@
   </div>
 </div>
 
+<!-- Activation Functions: ReLU & Sigmoid -->
+<div class="block">
+  <h2>Activation Functions: ReLU & Sigmoid</h2>
+  <p>Activation functions decide <strong>whether a neuron should fire or not</strong>. Without them, an MLP is just a fancy linear equation &mdash; no matter how many layers you stack. These two are the most common activations you'll see in practice.</p>
+
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+    <!-- ReLU Card -->
+    <div class="card hl-cyan">
+      <h4>ReLU &mdash; Rectified Linear Unit</h4>
+      <div class="formula">f(x) = max(0, x)</div>
+      <p><strong>Rule:</strong> If the input is positive, keep it as-is. If negative or zero, output 0.</p>
+      <p>Think of it like a <strong>water valve</strong> &mdash; water (positive signal) flows through freely, but nothing flows backward (negative signal gets blocked).</p>
+      <h4 style="margin-top:1rem">Easy Example</h4>
+      <div class="visual" style="padding:1rem 1.25rem;margin:.75rem 0">
+        <div class="flow" style="gap:.5rem">
+          <div class="flow-box cyan-b"><strong>x = 3.5</strong><br>max(0, 3.5)<br>= <strong>3.5</strong></div>
+          <div class="flow-box cyan-b"><strong>x = -2.0</strong><br>max(0, -2.0)<br>= <strong>0</strong></div>
+          <div class="flow-box cyan-b"><strong>x = 0</strong><br>max(0, 0)<br>= <strong>0</strong></div>
+          <div class="flow-box cyan-b"><strong>x = 7.1</strong><br>max(0, 7.1)<br>= <strong>7.1</strong></div>
+        </div>
+      </div>
+      <p><span class="badge badge-cyan">Where used</span> Hidden layers of almost every modern network (CNNs, MLPs, Transformers).</p>
+      <p><span class="badge badge-green">Why popular</span> Extremely fast to compute, avoids the "vanishing gradient" problem that slows training with Sigmoid in deep networks.</p>
+    </div>
+
+    <!-- Sigmoid Card -->
+    <div class="card hl-pink">
+      <h4>Sigmoid (Logistic Function)</h4>
+      <div class="formula">&sigma;(x) = 1 / (1 + e<sup>-x</sup>)</div>
+      <p><strong>Rule:</strong> Squash any input into the range <strong>(0, 1)</strong>. Large positive &rarr; close to 1. Large negative &rarr; close to 0.</p>
+      <p>Think of it like a <strong>confidence meter</strong> &mdash; it converts any raw score into a probability between 0% and 100%.</p>
+      <h4 style="margin-top:1rem">Easy Example</h4>
+      <div class="visual" style="padding:1rem 1.25rem;margin:.75rem 0">
+        <div class="flow" style="gap:.5rem">
+          <div class="flow-box pink-b"><strong>x = 5.0</strong><br>1/(1+e<sup>-5</sup>)<br>= <strong>0.993</strong></div>
+          <div class="flow-box pink-b"><strong>x = 0</strong><br>1/(1+e<sup>0</sup>)<br>= <strong>0.500</strong></div>
+          <div class="flow-box pink-b"><strong>x = -5.0</strong><br>1/(1+e<sup>5</sup>)<br>= <strong>0.007</strong></div>
+          <div class="flow-box pink-b"><strong>x = 2.0</strong><br>1/(1+e<sup>-2</sup>)<br>= <strong>0.881</strong></div>
+        </div>
+      </div>
+      <p><span class="badge badge-pink">Where used</span> Output layer for binary classification (yes/no, cat/dog, spam/not-spam).</p>
+      <p><span class="badge badge-orange">Limitation</span> Gradients shrink near 0 and 1 ("vanishing gradient"), making deep hidden layers learn very slowly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Visual: How They Shape the Signal -->
+<div class="block">
+  <h2>Visual: How Activations Shape the Signal</h2>
+  <div class="visual">
+    <div class="visual-title">Input &rarr; Activation &rarr; Output Graph Shape</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:.5rem">
+
+      <!-- ReLU Graph -->
+      <div style="text-align:center">
+        <div style="font-weight:700;color:var(--cyan2);margin-bottom:.75rem;font-size:.9rem">ReLU: f(x) = max(0, x)</div>
+        <svg viewBox="0 0 200 140" style="width:100%;max-width:260px" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="20" y1="100" x2="190" y2="100" stroke="#64748b" stroke-width="1"/>
+          <line x1="100" y1="10" x2="100" y2="130" stroke="#64748b" stroke-width="1"/>
+          <!-- Labels -->
+          <text x="185" y="115" fill="#64748b" font-size="9" font-family="Inter">x</text>
+          <text x="105" y="18" fill="#64748b" font-size="9" font-family="Inter">f(x)</text>
+          <!-- ReLU line: flat at 0 for x<0, then linear -->
+          <polyline points="20,100 100,100 180,20" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Zero label -->
+          <text x="96" y="115" fill="#64748b" font-size="8" font-family="Inter">0</text>
+          <!-- Annotation -->
+          <text x="30" y="93" fill="#8b949e" font-size="7" font-family="Inter" font-style="italic">blocked (=0)</text>
+          <text x="130" y="50" fill="#22d3ee" font-size="7" font-family="Inter" font-style="italic">passes through</text>
+        </svg>
+      </div>
+
+      <!-- Sigmoid Graph -->
+      <div style="text-align:center">
+        <div style="font-weight:700;color:var(--pink2);margin-bottom:.75rem;font-size:.9rem">Sigmoid: &sigma;(x) = 1/(1+e<sup style="font-size:.65rem">-x</sup>)</div>
+        <svg viewBox="0 0 200 140" style="width:100%;max-width:260px" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="20" y1="100" x2="190" y2="100" stroke="#64748b" stroke-width="1"/>
+          <line x1="100" y1="10" x2="100" y2="130" stroke="#64748b" stroke-width="1"/>
+          <!-- Labels -->
+          <text x="185" y="115" fill="#64748b" font-size="9" font-family="Inter">x</text>
+          <text x="105" y="18" fill="#64748b" font-size="9" font-family="Inter">&sigma;(x)</text>
+          <!-- y=1 dashed line -->
+          <line x1="20" y1="20" x2="190" y2="20" stroke="#64748b" stroke-width="0.5" stroke-dasharray="4,3"/>
+          <text x="5" y="23" fill="#64748b" font-size="7" font-family="Inter">1</text>
+          <!-- y=0.5 dashed line -->
+          <line x1="20" y1="60" x2="190" y2="60" stroke="#64748b" stroke-width="0.5" stroke-dasharray="4,3"/>
+          <text x="2" y="63" fill="#64748b" font-size="7" font-family="Inter">0.5</text>
+          <!-- Sigmoid S-curve (approximated) -->
+          <path d="M20,97 C40,96 55,95 70,90 C80,85 90,75 100,60 C110,45 120,35 130,30 C145,25 160,22 180,21" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Annotations -->
+          <text x="25" y="90" fill="#8b949e" font-size="7" font-family="Inter" font-style="italic">near 0</text>
+          <text x="148" y="38" fill="#f472b6" font-size="7" font-family="Inter" font-style="italic">near 1</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comparison Table -->
+<div class="block">
+  <h2>ReLU vs Sigmoid &mdash; Comparison Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>ReLU</th>
+          <th>Sigmoid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Formula</strong></td>
+          <td>max(0, x)</td>
+          <td>1 / (1 + e<sup>-x</sup>)</td>
+        </tr>
+        <tr>
+          <td><strong>Output Range</strong></td>
+          <td>[0, +&infin;)</td>
+          <td>(0, 1)</td>
+        </tr>
+        <tr>
+          <td><strong>Shape</strong></td>
+          <td>Flat at 0, then straight line up</td>
+          <td>Smooth S-curve</td>
+        </tr>
+        <tr>
+          <td><strong>Speed</strong></td>
+          <td>Very fast &mdash; just a comparison</td>
+          <td>Slower &mdash; requires exponent calculation</td>
+        </tr>
+        <tr>
+          <td><strong>Vanishing Gradient?</strong></td>
+          <td>No (for positive inputs)</td>
+          <td>Yes &mdash; gradients shrink near 0 and 1</td>
+        </tr>
+        <tr>
+          <td><strong>Dead Neuron Problem?</strong></td>
+          <td>Yes &mdash; if input always &lt; 0, neuron never activates</td>
+          <td>No &mdash; always produces a small gradient</td>
+        </tr>
+        <tr>
+          <td><strong>Best For</strong></td>
+          <td><span class="badge badge-cyan">Hidden layers</span></td>
+          <td><span class="badge badge-pink">Binary output layer</span></td>
+        </tr>
+        <tr>
+          <td><strong>Used In</strong></td>
+          <td>CNNs, MLPs, Transformers, ResNets</td>
+          <td>Logistic regression, LSTM gates, final classification</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">RULE OF THUMB</span>
+    Use <strong>ReLU</strong> for all hidden layers (it trains faster and avoids vanishing gradients). Use <strong>Sigmoid</strong> only at the output layer when you need a <strong>probability</strong> between 0 and 1 for binary classification.
+  </div>
+</div>
+
+<!-- How Activations Work in the MLP -->
+<div class="block">
+  <h2>Walkthrough: Activations in Action</h2>
+  <p>Let's trace a single input through our XOR network to see exactly where ReLU and Sigmoid fire.</p>
+  <div class="visual">
+    <div class="visual-title">Input (1, 0) flowing through the MLP</div>
+    <div class="flow">
+      <div class="flow-box purple-b">
+        <strong>Input</strong><br>
+        x1=1, x2=0
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>Hidden (raw)</strong><br>
+        w&middot;x + b<br>
+        = [2.1, -0.8, 1.5, -3.2]
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box cyan-b">
+        <strong>After ReLU</strong><br>
+        max(0, each)<br>
+        = [<strong>2.1</strong>, <strong>0</strong>, <strong>1.5</strong>, <strong>0</strong>]
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box pink-b">
+        <strong>Output (raw)</strong><br>
+        w&middot;h + b<br>
+        = 3.4
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box green-b">
+        <strong>After Sigmoid</strong><br>
+        &sigma;(3.4)<br>
+        = <strong>0.97 &cong; 1</strong>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:var(--text3);margin-top:1rem">ReLU zeros out negative signals in hidden layer &bull; Sigmoid converts the final score to a probability</p>
+  </div>
+</div>
+
 <!-- Visual: XOR problem -->
 <div class="block">
   <h2>Visual: How MLP Solves XOR</h2>
