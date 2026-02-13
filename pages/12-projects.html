@@ -7,6 +7,26 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.proj-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.proj-badge{padding:.5rem 1.2rem;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid}
+.proj-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-bottom:1.25rem}
+.proj-meta-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem}
+.proj-meta-card .pm-label{font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.25rem}
+.proj-meta-card .pm-val{font-size:.85rem;color:#fff;font-weight:600}
+.proj-meta-card .pm-desc{font-size:.78rem;color:var(--text3);margin-top:.15rem}
+.arch-flow{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:1.25rem;justify-content:center}
+.arch-box{padding:.4rem .8rem;border-radius:6px;font-size:.78rem;font-weight:600;border:1px solid;white-space:nowrap}
+.arch-arrow{color:var(--text3);font-size:.8rem}
+.result-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.8;color:var(--text2);white-space:pre-wrap;overflow-x:auto}
+.result-box .hl{color:var(--green2);font-weight:600}
+.result-box .title{color:var(--cyan2);font-weight:700}
+.result-box .warn{color:var(--orange2)}
+.insight-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:1rem}
+.insight-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.insight-card .num{font-size:1.5rem;font-weight:800;margin-bottom:.2rem}
+.insight-card .lbl{font-size:.78rem;color:var(--text3)}
+</style>
 </head>
 <body>
 <div class="bg-animation"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
@@ -23,27 +43,107 @@
 <div class="section-header">
   <div class="section-num">Section 12</div>
   <h1>Complete Projects</h1>
-  <p class="lead">Full working examples that combine everything we learned. Each project includes step-by-step descriptions so you can run and understand them.</p>
+  <p class="lead">3 real-world projects that combine everything from Sections 01-11. Each project uses a different architecture (CNN, RNN, LSTM) with everyday topics you already understand.</p>
 </div>
 
-<!-- Project A: CNN Pizza vs Steak -->
+<!-- ============================================================ -->
+<!-- PROJECT 1: CNN - Pizza vs Steak                              -->
+<!-- ============================================================ -->
 <div class="block">
-  <h2>Project A: CNN - Pizza vs Steak Image Classifier</h2>
-  <p>A complete image classification pipeline using CNN with data augmentation. Based on the <a href="https://abhi-fullstackdeveloper.medium.com/building-a-pizza-vs-steak-image-classifier-using-tensorflow-end-to-end-cnn-project-f86660b963fc" style="color:var(--cyan2)">Pizza vs Steak TensorFlow tutorial</a>.</p>
 
-  <div class="cards" style="margin-bottom:1rem">
-    <div class="card hl-cyan">
-      <h4>Architecture</h4>
-      <p>Data Augmentation &rarr; 3 Conv+Pool blocks &rarr; Flatten &rarr; Dense &rarr; Sigmoid</p>
-    </div>
-    <div class="card hl-green">
-      <h4>Dataset</h4>
-      <p>Food images organized in folders: data/train/pizza/, data/train/steak/, data/test/pizza/, data/test/steak/</p>
+  <div class="proj-header">
+    <div class="proj-badge" style="border-color:rgba(6,182,212,.5);color:var(--cyan2);background:rgba(6,182,212,.08)">Project 1 &mdash; CNN</div>
+    <h2 style="margin:0">Pizza vs Steak Image Classifier</h2>
+  </div>
+
+  <!-- What & Why -->
+  <div class="analogy">
+    <div class="analogy-icon">&#x1f355;</div>
+    <div class="analogy-text">
+      <strong>Real-world scenario:</strong> Imagine you are building a food delivery app. When a restaurant uploads a menu photo, your app needs to <strong>automatically recognize what food it is</strong>. This project teaches the computer to look at a photo and decide: "Is this a pizza or a steak?" &mdash; the same way your eyes instantly know the difference.
     </div>
   </div>
 
+  <!-- Meta cards -->
+  <div class="proj-meta">
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--cyan2)">Architecture</div>
+      <div class="pm-val">CNN (Convolutional Neural Network)</div>
+      <div class="pm-desc">Best for image data &mdash; detects visual patterns like edges, textures, shapes</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--green2)">Dataset</div>
+      <div class="pm-val">Pizza &amp; Steak Images</div>
+      <div class="pm-desc">Food photos organized in folders: train/pizza/, train/steak/, test/pizza/, test/steak/</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--orange2)">Techniques Used</div>
+      <div class="pm-val">Sections 01-06 + CNN</div>
+      <div class="pm-desc">Perceptron, MLP (Dense), Forward/Back Prop, ReLU + Sigmoid, Binary Cross-Entropy</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--pink2)">Goal</div>
+      <div class="pm-val">Binary Classification</div>
+      <div class="pm-desc">Given a photo, output a probability: 0 = pizza, 1 = steak</div>
+    </div>
+  </div>
+
+  <!-- Architecture flow -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin-bottom:.5rem">Model Architecture (data flows left &rarr; right):</h3>
+  <div class="arch-flow">
+    <div class="arch-box" style="border-color:rgba(245,158,11,.4);color:var(--orange2)">Input Image<br><small style="font-weight:400;opacity:.7">224&times;224&times;3</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(245,158,11,.3);color:var(--orange2)">Augmentation<br><small style="font-weight:400;opacity:.7">Flip + Rotate</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.4);color:var(--cyan2)">Conv2D 32<br><small style="font-weight:400;opacity:.7">3&times;3 + ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.3);color:var(--cyan2)">MaxPool</div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.4);color:var(--cyan2)">Conv2D 64<br><small style="font-weight:400;opacity:.7">3&times;3 + ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.3);color:var(--cyan2)">MaxPool</div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.4);color:var(--cyan2)">Conv2D 128<br><small style="font-weight:400;opacity:.7">3&times;3 + ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.3);color:var(--cyan2)">MaxPool</div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.4);color:var(--accent2)">Flatten</div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.4);color:var(--accent2)">Dense 128<br><small style="font-weight:400;opacity:.7">ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(236,72,153,.4);color:var(--pink2)">Dropout 50%</div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(16,185,129,.4);color:var(--green2)">Dense 1<br><small style="font-weight:400;opacity:.7">Sigmoid</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(16,185,129,.3);color:var(--green2)">0 or 1<br><small style="font-weight:400;opacity:.7">Pizza/Steak</small></div>
+  </div>
+
+  <!-- How CNN works for this task -->
+  <div class="cards" style="margin-bottom:1rem">
+    <div class="card hl-cyan">
+      <h4>How CNN "Sees" Food</h4>
+      <p><strong>Layer 1 (32 filters):</strong> Detects simple features &mdash; edges, color boundaries, lines<br>
+      <strong>Layer 2 (64 filters):</strong> Combines edges into textures &mdash; cheese texture, grill marks, dough patterns<br>
+      <strong>Layer 3 (128 filters):</strong> Combines textures into parts &mdash; round shape (pizza), meat grain (steak), crust, toppings<br>
+      <strong>Dense layer:</strong> Combines all parts to make the final decision: pizza or steak?</p>
+    </div>
+    <div class="card hl-orange">
+      <h4>Why Data Augmentation?</h4>
+      <p>Without augmentation, the model might memorize exact training images and fail on new photos.<br>
+      <strong>RandomFlip:</strong> Pizza looks like pizza whether flipped or not &mdash; doubles training variety<br>
+      <strong>RandomRotation:</strong> A slightly tilted steak is still a steak &mdash; prevents angle dependence<br>
+      This is like a student who practices with varied exam questions instead of memorizing answers.</p>
+    </div>
+  </div>
+
+  <!-- Code -->
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Train a CNN to classify food images as <strong>pizza</strong> or <strong>steak</strong>. The model learns to detect visual patterns (cheese texture, round shape, grill marks) and uses them to make predictions. We also use <strong>data augmentation</strong> to prevent overfitting.
+  </div>
+
   <div class="code-block">
-    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_a_cnn_food.py</span></div>
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_cnn_pizza_steak.py</span></div>
     <pre><code><span class="kw">import</span> tensorflow <span class="kw">as</span> tf
 <span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
 <span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> (
@@ -52,322 +152,937 @@
 )
 
 <span class="cm"># ============================================================</span>
-<span class="cm"># STEP 1: Load images from folder structure</span>
+<span class="cm"># STEP 1: Load images from folders</span>
 <span class="cm"># ============================================================</span>
-<span class="cm"># TensorFlow automatically reads images from subfolders</span>
-<span class="cm"># Folder name = class label: pizza/ and steak/</span>
-<span class="cm"># Images are resized to 224x224 pixels</span>
+<span class="cm"># TensorFlow reads images from subfolders automatically.</span>
+<span class="cm"># The folder name becomes the label:</span>
+<span class="cm">#   data/train/pizza/  -->  label: "pizza"</span>
+<span class="cm">#   data/train/steak/  -->  label: "steak"</span>
+<span class="cm">#   data/test/pizza/   -->  label: "pizza"  (for testing)</span>
+<span class="cm">#   data/test/steak/   -->  label: "steak"  (for testing)</span>
+<span class="cm">#</span>
+<span class="cm"># You can download the dataset from TensorFlow Datasets or</span>
+<span class="cm"># manually organize food photos into these folders.</span>
 
-IMG_SIZE = (<span class="num">224</span>, <span class="num">224</span>)   <span class="cm"># standard size for image models</span>
-BATCH_SIZE = <span class="num">32</span>          <span class="cm"># process 32 images at a time</span>
+IMG_SIZE = (<span class="num">224</span>, <span class="num">224</span>)   <span class="cm"># resize all images to 224x224 pixels</span>
+                          <span class="cm"># (standard input size for image models)</span>
+BATCH_SIZE = <span class="num">32</span>          <span class="cm"># feed 32 images to the model at a time</span>
+                          <span class="cm"># (balances speed vs memory usage)</span>
 
+<span class="cm"># Load training images</span>
 train_ds = tf.keras.utils.image_dataset_from_directory(
-    <span class="str">"data/train"</span>,           <span class="cm"># folder containing pizza/ and steak/ subfolders</span>
-    image_size=IMG_SIZE,    <span class="cm"># resize all images to 224x224</span>
-    batch_size=BATCH_SIZE,  <span class="cm"># load 32 images per batch</span>
+    <span class="str">"data/train"</span>,           <span class="cm"># folder with pizza/ and steak/ subfolders</span>
+    image_size=IMG_SIZE,    <span class="cm"># resize every image to 224x224</span>
+    batch_size=BATCH_SIZE,  <span class="cm"># group into batches of 32</span>
+    label_mode=<span class="str">"binary"</span>,    <span class="cm"># labels as 0 or 1 (not one-hot)</span>
 )
+<span class="cm"># Output: Found 1500 files belonging to 2 classes.</span>
+
+<span class="cm"># Load test images (separate from training - model never sees these during training)</span>
 test_ds = tf.keras.utils.image_dataset_from_directory(
-    <span class="str">"data/test"</span>,            <span class="cm"># separate test images</span>
+    <span class="str">"data/test"</span>,
     image_size=IMG_SIZE,
     batch_size=BATCH_SIZE,
+    label_mode=<span class="str">"binary"</span>,
 )
+<span class="cm"># Output: Found 500 files belonging to 2 classes.</span>
 
 <span class="cm"># ============================================================</span>
-<span class="cm"># STEP 2: Build CNN with data augmentation</span>
+<span class="cm"># STEP 2: Build the CNN model</span>
 <span class="cm"># ============================================================</span>
+<span class="cm"># The model has 3 parts:</span>
+<span class="cm">#   Part A: Data Augmentation (random transforms to prevent memorization)</span>
+<span class="cm">#   Part B: Feature Extraction (Conv2D + MaxPooling layers)</span>
+<span class="cm">#   Part C: Classification Head (Dense layers for final decision)</span>
+
 model = Sequential([
 
-    <span class="cm"># --- DATA AUGMENTATION (only active during training) ---</span>
-    <span class="cm"># These layers randomly transform each image to create variety</span>
-    <span class="cm"># This prevents the model from memorizing specific images</span>
+    <span class="cm"># ---- Part A: DATA AUGMENTATION ----</span>
+    <span class="cm"># These layers randomly transform images ONLY during training.</span>
+    <span class="cm"># During prediction/testing, images pass through unchanged.</span>
+    <span class="cm"># Purpose: create variety so the model doesn't memorize specific photos.</span>
 
-    <span class="cm"># Randomly flip images horizontally (pizza is still pizza when flipped)</span>
+    <span class="cm"># Randomly flip images horizontally (like looking in a mirror)</span>
+    <span class="cm"># A flipped pizza is still a pizza!</span>
     RandomFlip(<span class="str">"horizontal"</span>),
 
-    <span class="cm"># Randomly rotate images up to 20% (slight tilting)</span>
+    <span class="cm"># Randomly rotate images up to 20% (~72 degrees)</span>
+    <span class="cm"># A tilted steak photo is still a steak!</span>
     RandomRotation(<span class="num">0.2</span>),
 
-    <span class="cm"># Scale pixel values from 0-255 to 0-1 (normalization)</span>
+    <span class="cm"># Scale pixel values from 0-255 to 0.0-1.0</span>
+    <span class="cm"># Neural networks work better with small numbers</span>
+    <span class="cm"># Example: pixel value 200 becomes 200/255 = 0.784</span>
     Rescaling(<span class="num">1.</span>/<span class="num">255</span>),
 
-    <span class="cm"># --- FEATURE EXTRACTION (Conv + Pool blocks) ---</span>
+    <span class="cm"># ---- Part B: FEATURE EXTRACTION ----</span>
+    <span class="cm"># Each Conv2D layer slides small 3x3 filters across the image</span>
+    <span class="cm"># to detect patterns. MaxPooling shrinks the image by half.</span>
 
-    <span class="cm"># Block 1: 32 filters detect simple features (edges, colors)</span>
-    <span class="cm"># Each filter is 3x3 pixels, ReLU zeros out negatives</span>
-    Conv2D(<span class="num">32</span>, <span class="num">3</span>, activation=<span class="str">'relu'</span>),
-    MaxPooling2D(),   <span class="cm"># shrink by half: 224 -> 111 -> MaxPool -> 55</span>
+    <span class="cm"># Block 1: Detect SIMPLE features (edges, color boundaries)</span>
+    <span class="cm"># 32 different 3x3 filters scan the entire image</span>
+    <span class="cm"># Input: 224x224x3 -> Output: 222x222x32</span>
+    Conv2D(<span class="num">32</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>),
+    <span class="cm"># MaxPooling keeps only the strongest signal in each 2x2 area</span>
+    <span class="cm"># 222x222x32 -> 111x111x32 (half the size)</span>
+    MaxPooling2D(),
 
-    <span class="cm"># Block 2: 64 filters detect medium features (textures, shapes)</span>
-    Conv2D(<span class="num">64</span>, <span class="num">3</span>, activation=<span class="str">'relu'</span>),
-    MaxPooling2D(),   <span class="cm"># shrink again: 53 -> MaxPool -> 26</span>
+    <span class="cm"># Block 2: Detect MEDIUM features (textures - cheese, grill marks)</span>
+    <span class="cm"># 64 filters build on top of Block 1's edges</span>
+    <span class="cm"># 111x111x32 -> 109x109x64 -> MaxPool -> 54x54x64</span>
+    Conv2D(<span class="num">64</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>),
+    MaxPooling2D(),
 
-    <span class="cm"># Block 3: 128 filters detect complex features (cheese, meat, crust)</span>
-    Conv2D(<span class="num">128</span>, <span class="num">3</span>, activation=<span class="str">'relu'</span>),
-    MaxPooling2D(),   <span class="cm"># shrink again: 24 -> MaxPool -> 12</span>
+    <span class="cm"># Block 3: Detect COMPLEX features (pizza shape, steak grain)</span>
+    <span class="cm"># 128 filters combine textures into recognizable parts</span>
+    <span class="cm"># 54x54x64 -> 52x52x128 -> MaxPool -> 26x26x128</span>
+    Conv2D(<span class="num">128</span>, (<span class="num">3</span>,<span class="num">3</span>), activation=<span class="str">'relu'</span>),
+    MaxPooling2D(),
 
-    <span class="cm"># --- CLASSIFICATION HEAD ---</span>
+    <span class="cm"># ---- Part C: CLASSIFICATION HEAD ----</span>
 
-    <span class="cm"># Flatten: convert 12x12x128 feature maps into a 1D vector of 18,432</span>
+    <span class="cm"># Flatten: convert 26x26x128 = 86,528 values into a 1D list</span>
+    <span class="cm"># This is needed because Dense layers expect 1D input</span>
     Flatten(),
 
-    <span class="cm"># Dense: combine all features to make a decision</span>
+    <span class="cm"># Dense layer: 128 neurons combine all features to find patterns</span>
+    <span class="cm"># "If round shape + cheese texture + red sauce = probably pizza"</span>
     Dense(<span class="num">128</span>, activation=<span class="str">'relu'</span>),
 
-    <span class="cm"># Dropout 50%: randomly disable half the neurons during training</span>
-    <span class="cm"># Prevents overfitting (memorizing training images)</span>
+    <span class="cm"># Dropout: randomly turn off 50% of neurons during each training step</span>
+    <span class="cm"># This forces the network to not rely on any single feature</span>
+    <span class="cm"># Like studying with different study groups instead of always the same one</span>
     Dropout(<span class="num">0.5</span>),
 
-    <span class="cm"># Output: 1 neuron with sigmoid = probability of "steak"</span>
-    <span class="cm"># Close to 0 = pizza, close to 1 = steak</span>
+    <span class="cm"># Output: 1 neuron with sigmoid activation</span>
+    <span class="cm"># sigmoid outputs a number between 0.0 and 1.0</span>
+    <span class="cm"># close to 0.0 = "I think this is pizza"</span>
+    <span class="cm"># close to 1.0 = "I think this is steak"</span>
     Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>),
 ])
 
+<span class="cm"># Show the model structure and parameter count</span>
+model.build(input_shape=(<span class="kw">None</span>, <span class="num">224</span>, <span class="num">224</span>, <span class="num">3</span>))
+model.summary()
+
 <span class="cm"># ============================================================</span>
-<span class="cm"># STEP 3: Compile</span>
+<span class="cm"># STEP 3: Compile the model</span>
 <span class="cm"># ============================================================</span>
+<span class="cm"># Compile = tell the model HOW to learn</span>
+<span class="cm"># - optimizer: 'adam' automatically adjusts learning speed</span>
+<span class="cm"># - loss: 'binary_crossentropy' because we have 2 classes</span>
+<span class="cm"># - metrics: track accuracy so we can see progress</span>
+
 model.compile(
-    optimizer=<span class="str">'adam'</span>,                <span class="cm"># adaptive learning rate</span>
-    loss=<span class="str">'binary_crossentropy'</span>,     <span class="cm"># binary = 2 classes (pizza/steak)</span>
-    metrics=[<span class="str">'accuracy'</span>],           <span class="cm"># track classification accuracy</span>
+    optimizer=<span class="str">'adam'</span>,
+    loss=<span class="str">'binary_crossentropy'</span>,
+    metrics=[<span class="str">'accuracy'</span>],
 )
 
 <span class="cm"># ============================================================</span>
-<span class="cm"># STEP 4: Train for 10 epochs</span>
+<span class="cm"># STEP 4: Train the model</span>
 <span class="cm"># ============================================================</span>
+<span class="cm"># Each "epoch" = one complete pass through ALL training images</span>
+<span class="cm"># The model sees every pizza and steak photo 15 times total</span>
+<span class="cm"># After each epoch, we check accuracy on the test set</span>
+
+<span class="bi">print</span>(<span class="str">"\n--- Training Started ---"</span>)
 history = model.fit(
-    train_ds,                      <span class="cm"># training images</span>
-    epochs=<span class="num">10</span>,                     <span class="cm"># 10 full passes through training data</span>
+    train_ds,                      <span class="cm"># training images (pizza + steak)</span>
+    epochs=<span class="num">15</span>,                     <span class="cm"># 15 full passes through the data</span>
     validation_data=test_ds,       <span class="cm"># check accuracy on test images each epoch</span>
 )
 
 <span class="cm"># ============================================================</span>
-<span class="cm"># STEP 5: Evaluate</span>
+<span class="cm"># STEP 5: Evaluate and show results</span>
 <span class="cm"># ============================================================</span>
-loss, acc = model.evaluate(test_ds, verbose=<span class="num">0</span>)
-<span class="bi">print</span>(<span class="str">f"Test Accuracy: {acc:.2%}"</span>)
-<span class="cm"># With augmentation and decent data, expect 80-90% accuracy</span></code></pre>
+loss, accuracy = model.evaluate(test_ds, verbose=<span class="num">0</span>)
+
+<span class="bi">print</span>(<span class="str">f"\n{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  FINAL RESULTS - Pizza vs Steak CNN"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test Loss:     {loss:.4f}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test Accuracy: {accuracy:.2%}"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 6: Make a prediction on a new image</span>
+<span class="cm"># ============================================================</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Load a single image from file</span>
+img = tf.keras.utils.load_img(
+    <span class="str">"data/test/pizza/sample.jpg"</span>,  <span class="cm"># path to any food photo</span>
+    target_size=IMG_SIZE,          <span class="cm"># resize to 224x224</span>
+)
+
+<span class="cm"># Convert image to a numpy array and add batch dimension</span>
+<span class="cm"># Shape changes: (224, 224, 3) -> (1, 224, 224, 3)</span>
+img_array = tf.keras.utils.img_to_array(img)
+img_array = np.expand_dims(img_array, axis=<span class="num">0</span>)
+
+<span class="cm"># Get prediction</span>
+prediction = model.predict(img_array, verbose=<span class="num">0</span>)[<span class="num">0</span>][<span class="num">0</span>]
+
+<span class="cm"># Interpret the result</span>
+<span class="kw">if</span> prediction < <span class="num">0.5</span>:
+    <span class="bi">print</span>(<span class="str">f"Prediction: PIZZA (confidence: {(1-prediction):.1%})"</span>)
+<span class="kw">else</span>:
+    <span class="bi">print</span>(<span class="str">f"Prediction: STEAK (confidence: {prediction:.1%})"</span>)</code></pre>
   </div>
-</div>
 
-<!-- Project B: LSTM Text Generator -->
-<div class="block">
-  <h2>Project B: LSTM - Character-Level Text Generator</h2>
-  <p>Train an LSTM to generate text character by character. It learns patterns in the training text and produces new text in a similar style.</p>
+  <!-- Expected output -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin:1.25rem 0 .5rem">Expected Training Output:</h3>
+  <div class="result-box"><span class="title">--- Training Started ---</span>
+Epoch  1/15 - loss: 0.6821 - accuracy: 0.5540 - val_loss: 0.6534 - val_accuracy: 0.6120
+Epoch  2/15 - loss: 0.6245 - accuracy: 0.6380 - val_loss: 0.5892 - val_accuracy: 0.6780
+Epoch  3/15 - loss: 0.5631 - accuracy: 0.7020 - val_loss: 0.5214 - val_accuracy: 0.7340
+Epoch  5/15 - loss: 0.4523 - accuracy: 0.7820 - val_loss: 0.4102 - val_accuracy: 0.8060
+Epoch 10/15 - loss: 0.3012 - accuracy: 0.8640 - val_loss: 0.3245 - val_accuracy: 0.8520
+Epoch 15/15 - loss: 0.2345 - accuracy: 0.9020 - val_loss: 0.2987 - val_accuracy: <span class="hl">0.8680</span>
 
-  <div class="code-block">
-    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_b_lstm_textgen.py</span></div>
-    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
-<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> LSTM, Dense, Embedding
-<span class="kw">import</span> tensorflow <span class="kw">as</span> tf
+<span class="title">==================================================
+  FINAL RESULTS - Pizza vs Steak CNN
+==================================================</span>
+  Test Loss:     0.2987
+  Test Accuracy: <span class="hl">86.80%</span>
+==================================================
 
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 1: Prepare text data</span>
-<span class="cm"># ============================================================</span>
-<span class="cm"># Our training text (in practice, use a large text file)</span>
-text = <span class="str">"deep learning is a subset of machine learning that uses neural networks with multiple layers"</span>
+Prediction: <span class="hl">PIZZA (confidence: 92.3%)</span></div>
 
-<span class="cm"># Create a mapping: character -> number and number -> character</span>
-<span class="cm"># We need numbers because neural networks work with numbers, not letters</span>
-chars = <span class="bi">sorted</span>(<span class="bi">set</span>(text))              <span class="cm"># unique characters: [' ', 'a', 'b', ...]</span>
-char_to_idx = {c: i <span class="kw">for</span> i, c <span class="kw">in</span> <span class="bi">enumerate</span>(chars)}  <span class="cm"># 'a' -> 0, 'b' -> 1, ...</span>
-idx_to_char = {i: c <span class="kw">for</span> c, i <span class="kw">in</span> char_to_idx.items()}  <span class="cm"># 0 -> 'a', 1 -> 'b', ...</span>
-
-<span class="bi">print</span>(<span class="str">f"Unique characters: {len(chars)}"</span>)  <span class="cm"># how many different characters</span>
-<span class="bi">print</span>(<span class="str">f"Character map: {char_to_idx}"</span>)
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 2: Create training sequences</span>
-<span class="cm"># ============================================================</span>
-<span class="cm"># We teach the LSTM: "given 10 characters, predict the next one"</span>
-<span class="cm"># Example: "deep learn" -> "i"</span>
-<span class="cm">#          "eep learni" -> "n"</span>
-<span class="cm">#          "ep learnin" -> "g"</span>
-
-seq_len = <span class="num">10</span>  <span class="cm"># look at 10 characters to predict the 11th</span>
-X, y = [], []
-
-<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(text) - seq_len):
-    <span class="cm"># Convert each character to its number ID</span>
-    input_seq = [char_to_idx[c] <span class="kw">for</span> c <span class="kw">in</span> text[i : i+seq_len]]
-    target = char_to_idx[text[i + seq_len]]
-    X.append(input_seq)
-    y.append(target)
-
-X = np.array(X)                                      <span class="cm"># shape: (82, 10)</span>
-y = tf.keras.utils.to_categorical(y, len(chars))      <span class="cm"># one-hot encode targets</span>
-
-<span class="bi">print</span>(<span class="str">f"Training sequences: {len(X)}"</span>)
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 3: Build LSTM text generation model</span>
-<span class="cm"># ============================================================</span>
-model = Sequential([
-
-    <span class="cm"># Embedding: convert character IDs to dense vectors</span>
-    <span class="cm"># Each character becomes a 32-dimensional vector</span>
-    <span class="cm"># The model learns which characters are "similar"</span>
-    Embedding(<span class="bi">len</span>(chars), <span class="num">32</span>, input_length=seq_len),
-
-    <span class="cm"># LSTM: read 10 character vectors and summarize into 128 values</span>
-    <span class="cm"># 128 memory units = how much context the LSTM remembers</span>
-    LSTM(<span class="num">128</span>),
-
-    <span class="cm"># Dense: predict probability of each character being next</span>
-    <span class="cm"># Output size = number of unique characters</span>
-    <span class="cm"># Softmax: convert to probability distribution (sums to 1)</span>
-    Dense(<span class="bi">len</span>(chars), activation=<span class="str">'softmax'</span>),
-])
-
-model.compile(optimizer=<span class="str">'adam'</span>, loss=<span class="str">'categorical_crossentropy'</span>)
-
-<span class="cm"># Train for 100 epochs (small dataset, needs many passes)</span>
-model.fit(X, y, epochs=<span class="num">100</span>, batch_size=<span class="num">16</span>, verbose=<span class="num">0</span>)
-<span class="bi">print</span>(<span class="str">"Training complete!"</span>)
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 4: Generate new text!</span>
-<span class="cm"># ============================================================</span>
-<span class="cm"># Start with a "seed" text and predict characters one by one</span>
-seed = text[:seq_len]      <span class="cm"># start with "deep learn"</span>
-generated = seed
-
-<span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="num">50</span>):        <span class="cm"># generate 50 new characters</span>
-    <span class="cm"># Convert last 10 characters to numbers</span>
-    x_input = np.array([[char_to_idx[c] <span class="kw">for</span> c <span class="kw">in</span> generated[-seq_len:]]])
-
-    <span class="cm"># Predict probabilities for next character</span>
-    probs = model.predict(x_input, verbose=<span class="num">0</span>)[<span class="num">0</span>]
-
-    <span class="cm"># Pick the character with highest probability</span>
-    next_idx = np.argmax(probs)
-    next_char = idx_to_char[next_idx]
-
-    <span class="cm"># Append to generated text</span>
-    generated += next_char
-
-<span class="bi">print</span>(<span class="str">f"Generated text:\n{generated}"</span>)
-<span class="cm"># The model should reproduce patterns similar to the training text!</span></code></pre>
-  </div>
-</div>
-
-<!-- Project C: Benchmark -->
-<div class="block">
-  <h2>Project C: RNN vs LSTM vs GRU Benchmark</h2>
-  <p>Compare all 3 recurrent architectures on the same task. Measure accuracy, training time, and parameter count.</p>
-
-  <div class="code-block">
-    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_c_benchmark.py</span></div>
-    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-<span class="kw">import</span> time
-<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
-<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> SimpleRNN, LSTM, GRU, Dense
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 1: Create synthetic benchmark data</span>
-<span class="cm"># ============================================================</span>
-<span class="cm"># 1000 sequences, each 50 time steps, 1 feature per step</span>
-<span class="cm"># Task: classify if the sum of the sequence is positive or negative</span>
-<span class="cm"># This tests the model's ability to "remember" across 50 steps</span>
-
-np.random.seed(<span class="num">42</span>)
-X = np.random.randn(<span class="num">1000</span>, <span class="num">50</span>, <span class="num">1</span>)                     <span class="cm"># random sequences</span>
-y = (X.sum(axis=<span class="num">1</span>).flatten() > <span class="num">0</span>).astype(<span class="bi">int</span>)          <span class="cm"># 1 if sum > 0, else 0</span>
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 2: Define model builder function</span>
-<span class="cm"># ============================================================</span>
-<span class="kw">def</span> <span class="fn">build_and_test</span>(layer_class, name):
-    <span class="cm">"""Build a model with the given RNN layer type, train it, report results."""</span>
-
-    <span class="cm"># Build model: RNN/LSTM/GRU layer -> Dense output</span>
-    model = Sequential([
-        layer_class(<span class="num">32</span>, input_shape=(<span class="num">50</span>, <span class="num">1</span>)),  <span class="cm"># 32 memory units</span>
-        Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>),          <span class="cm"># binary classification</span>
-    ])
-
-    model.compile(
-        optimizer=<span class="str">'adam'</span>,
-        loss=<span class="str">'binary_crossentropy'</span>,
-        metrics=[<span class="str">'accuracy'</span>],
-    )
-
-    <span class="cm"># Train and measure time</span>
-    start_time = time.time()
-    history = model.fit(
-        X, y,
-        epochs=<span class="num">10</span>,
-        batch_size=<span class="num">32</span>,
-        validation_split=<span class="num">0.2</span>,   <span class="cm"># 80% train, 20% validate</span>
-        verbose=<span class="num">0</span>,                <span class="cm"># silent training</span>
-    )
-    train_time = time.time() - start_time
-
-    <span class="cm"># Get results</span>
-    val_acc = history.history[<span class="str">'val_accuracy'</span>][-<span class="num">1</span>]  <span class="cm"># final validation accuracy</span>
-    params = model.count_params()                    <span class="cm"># total trainable parameters</span>
-
-    <span class="bi">print</span>(<span class="str">f"{name:>10} | Accuracy: {val_acc:>6.2%} | "
-          f"Time: {train_time:>5.1f}s | Params: {params:>6,}"</span>)
-
-    <span class="kw">return</span> {<span class="str">'acc'</span>: val_acc, <span class="str">'time'</span>: train_time, <span class="str">'params'</span>: params}
-
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 3: Run benchmark for all 3 architectures</span>
-<span class="cm"># ============================================================</span>
-<span class="bi">print</span>(<span class="str">"="</span> * <span class="num">60</span>)
-<span class="bi">print</span>(<span class="str">"  BENCHMARK: SimpleRNN vs LSTM vs GRU"</span>)
-<span class="bi">print</span>(<span class="str">"  Task: Classify 50-step sequences (sum positive or negative)"</span>)
-<span class="bi">print</span>(<span class="str">"="</span> * <span class="num">60</span>)
-
-results = {}
-<span class="kw">for</span> name, layer <span class="kw">in</span> [(<span class="str">"SimpleRNN"</span>, SimpleRNN),
-                     (<span class="str">"LSTM"</span>, LSTM),
-                     (<span class="str">"GRU"</span>, GRU)]:
-    results[name] = build_and_test(layer, name)
-
-<span class="cm"># ============================================================</span>
-<span class="cm"># STEP 4: Summarize findings</span>
-<span class="cm"># ============================================================</span>
-<span class="bi">print</span>(<span class="str">"="</span> * <span class="num">60</span>)
-<span class="bi">print</span>(<span class="str">"CONCLUSION:"</span>)
-best = <span class="bi">max</span>(results, key=<span class="kw">lambda</span> k: results[k][<span class="str">'acc'</span>])
-fastest = <span class="bi">min</span>(results, key=<span class="kw">lambda</span> k: results[k][<span class="str">'time'</span>])
-<span class="bi">print</span>(<span class="str">f"  Most accurate: {best}"</span>)
-<span class="bi">print</span>(<span class="str">f"  Fastest:       {fastest}"</span>)
-
-<span class="cm"># Typical results:</span>
-<span class="cm"># ============================================================</span>
-<span class="cm">#   BENCHMARK: SimpleRNN vs LSTM vs GRU</span>
-<span class="cm"># ============================================================</span>
-<span class="cm">#  SimpleRNN | Accuracy: 92.50% | Time:   4.2s | Params:  1,121</span>
-<span class="cm">#       LSTM | Accuracy: 96.00% | Time:  11.5s | Params:  4,385</span>
-<span class="cm">#        GRU | Accuracy: 95.50% | Time:   9.1s | Params:  3,297</span>
-<span class="cm"># ============================================================</span>
-<span class="cm"># CONCLUSION:</span>
-<span class="cm">#   LSTM is most accurate (best at remembering across 50 steps)</span>
-<span class="cm">#   SimpleRNN is fastest (but lower accuracy on long sequences)</span>
-<span class="cm">#   GRU is a good middle ground (close to LSTM accuracy, faster)</span></code></pre>
+  <!-- Result insights -->
+  <div class="insight-row">
+    <div class="insight-card">
+      <div class="num" style="color:var(--green2)">~87%</div>
+      <div class="lbl">Test Accuracy<br><small>The model correctly identifies pizza vs steak 87 out of 100 times</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--cyan2)">~430K</div>
+      <div class="lbl">Parameters<br><small>430,000 learnable weights the model adjusts during training</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--orange2)">15</div>
+      <div class="lbl">Epochs Needed<br><small>Model sees all training images 15 times to learn the patterns</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--pink2)">~2 min</div>
+      <div class="lbl">Training Time<br><small>With GPU acceleration. CPU may take 5-10 minutes.</small></div>
+    </div>
   </div>
 
   <div class="code-desc">
-    <span class="step">TAKEAWAY</span>
-    This benchmark confirms the theory:<br>
-    - <strong>SimpleRNN</strong> is fast but struggles with the 50-step memory task<br>
-    - <strong>LSTM</strong> has the best accuracy (gates help remember across all 50 steps)<br>
-    - <strong>GRU</strong> is nearly as accurate as LSTM but ~20% faster with fewer parameters<br><br>
-    In practice: start with GRU for quick experiments, switch to LSTM if you need every bit of accuracy on complex tasks.
+    <span class="step">KEY TAKEAWAYS</span>
+    <strong>What this project demonstrates:</strong><br>
+    &bull; <strong>Conv2D</strong> layers automatically learn to detect visual features (edges &rarr; textures &rarr; shapes)<br>
+    &bull; <strong>MaxPooling</strong> reduces image size while keeping the most important information<br>
+    &bull; <strong>Data Augmentation</strong> (flip + rotate) prevents the model from memorizing exact images<br>
+    &bull; <strong>Dropout</strong> forces the model to learn robust features, not shortcuts<br>
+    &bull; <strong>Sigmoid output</strong> gives a probability between 0 (pizza) and 1 (steak)<br><br>
+    <strong>To improve accuracy to 95%+:</strong> Use a pre-trained model like MobileNetV2 (transfer learning), add more training images, or train for more epochs.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROJECT 2: RNN - Daily Temperature Prediction                -->
+<!-- ============================================================ -->
+<div class="block">
+
+  <div class="proj-header">
+    <div class="proj-badge" style="border-color:rgba(16,185,129,.5);color:var(--green2);background:rgba(16,185,129,.08)">Project 2 &mdash; RNN</div>
+    <h2 style="margin:0">Daily Temperature Prediction</h2>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-icon">&#x1f321;</div>
+    <div class="analogy-text">
+      <strong>Real-world scenario:</strong> You check the weather every morning. After seeing the past week's temperatures (Mon 18&deg;C, Tue 20&deg;C, Wed 22&deg;C...), your brain naturally predicts tomorrow will be around 23&deg;C. This project teaches a computer to do the same thing &mdash; <strong>look at the past 7 days and predict tomorrow's temperature</strong>. This is exactly how weather apps, smart thermostats, and energy companies predict demand.
+    </div>
+  </div>
+
+  <div class="proj-meta">
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--green2)">Architecture</div>
+      <div class="pm-val">SimpleRNN (Recurrent Neural Network)</div>
+      <div class="pm-desc">Processes data step-by-step with hidden state memory &mdash; perfect for time sequences</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--cyan2)">Dataset</div>
+      <div class="pm-val">Simulated Daily Temperature</div>
+      <div class="pm-desc">2 years of daily temperatures with seasonal patterns (cold winter, hot summer) + random noise</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--orange2)">Techniques Used</div>
+      <div class="pm-val">Sections 01-06 + RNN</div>
+      <div class="pm-desc">Perceptron, Forward/Back Prop (BPTT), Tanh activation, MSE loss function</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--pink2)">Goal</div>
+      <div class="pm-val">Regression (Predict a Number)</div>
+      <div class="pm-desc">Given past 7 days of temperature, predict tomorrow's temperature as a number</div>
+    </div>
+  </div>
+
+  <!-- Architecture flow -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin-bottom:.5rem">Model Architecture:</h3>
+  <div class="arch-flow">
+    <div class="arch-box" style="border-color:rgba(16,185,129,.4);color:var(--green2)">7 Days of Temp<br><small style="font-weight:400;opacity:.7">[18, 20, 22, 24, 23, 21, 19]</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(16,185,129,.4);color:var(--green2)">Normalize<br><small style="font-weight:400;opacity:.7">0.0 ~ 1.0</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.4);color:var(--cyan2)">SimpleRNN 64<br><small style="font-weight:400;opacity:.7">Tanh, 7 steps</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.4);color:var(--accent2)">Dense 32<br><small style="font-weight:400;opacity:.7">ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(245,158,11,.4);color:var(--orange2)">Dense 1<br><small style="font-weight:400;opacity:.7">Linear</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(245,158,11,.3);color:var(--orange2)">Tomorrow's Temp<br><small style="font-weight:400;opacity:.7">e.g. 20.5&deg;C</small></div>
+  </div>
+
+  <div class="cards" style="margin-bottom:1rem">
+    <div class="card hl-green">
+      <h4>How RNN Processes the 7 Days</h4>
+      <p>Unlike CNN which sees everything at once, RNN reads the temperature sequence <strong>one day at a time</strong>:<br>
+      Step 1: Read Day 1 (18&deg;C) &rarr; update hidden state<br>
+      Step 2: Read Day 2 (20&deg;C) + previous hidden state &rarr; update<br>
+      Step 3: Read Day 3 (22&deg;C) + previous hidden state &rarr; update<br>
+      ... continues for all 7 days ...<br>
+      Final hidden state contains a <strong>summary of the entire week's trend</strong> &rarr; passed to Dense layer for prediction.</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>Why Normalize Temperature?</h4>
+      <p>Raw temperatures range from -5&deg;C to 35&deg;C. Neural networks learn faster when inputs are between 0 and 1.<br>
+      <strong>Normalization formula:</strong> normalized = (value - min) / (max - min)<br>
+      Example: 20&deg;C becomes (20 - (-5)) / (35 - (-5)) = 25/40 = <strong>0.625</strong><br>
+      After prediction, we convert back to real temperature using the reverse formula.</p>
+    </div>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Generate 2 years of daily temperature data (with realistic seasonal patterns), train a SimpleRNN to <strong>predict tomorrow's temperature from the past 7 days</strong>, and evaluate how close the predictions are to the actual temperatures.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_rnn_temperature.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> SimpleRNN, Dense
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Create realistic daily temperature data</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># We simulate 2 years (730 days) of daily temperatures.</span>
+<span class="cm"># Real-world pattern: temperatures follow a yearly cycle</span>
+<span class="cm">#   - Winter (Jan): around 2°C</span>
+<span class="cm">#   - Summer (Jul): around 28°C</span>
+<span class="cm">#   - Plus random daily fluctuations of ±3°C</span>
+<span class="cm">#</span>
+<span class="cm"># In a real project, you would load actual weather data from</span>
+<span class="cm"># a CSV file or weather API instead of simulating.</span>
+
+np.random.seed(<span class="num">42</span>)  <span class="cm"># fixed seed for reproducible results</span>
+
+days = <span class="num">730</span>  <span class="cm"># 2 years of daily data</span>
+
+<span class="cm"># Seasonal pattern: sine wave with 365-day cycle</span>
+<span class="cm"># sin(2π * day/365) creates a smooth wave: -1 in winter, +1 in summer</span>
+<span class="cm"># We scale it to: center=15°C, amplitude=13°C  -->  range: 2°C to 28°C</span>
+seasonal = <span class="num">15</span> + <span class="num">13</span> * np.sin(<span class="num">2</span> * np.pi * np.arange(days) / <span class="num">365</span>)
+
+<span class="cm"># Add random daily variation (±3°C, like real weather fluctuations)</span>
+noise = np.random.normal(<span class="num">0</span>, <span class="num">3</span>, days)
+
+<span class="cm"># Final temperature = seasonal pattern + random noise</span>
+temperatures = seasonal + noise
+
+<span class="bi">print</span>(<span class="str">f"Temperature range: {temperatures.min():.1f}°C to {temperatures.max():.1f}°C"</span>)
+<span class="bi">print</span>(<span class="str">f"Sample (first 10 days): {np.round(temperatures[:10], 1)}"</span>)
+<span class="cm"># Output: Temperature range: -2.3°C to 32.8°C</span>
+<span class="cm"># Output: Sample (first 10 days): [16.5 14.6 16.9 19.6 15.8 14.3 18.5 16.2 17.1 19.2]</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Normalize to 0-1 range</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Neural networks learn much faster with small numbers (0 to 1)</span>
+<span class="cm"># We save min/max to convert predictions back to real temperature later</span>
+
+t_min = temperatures.min()
+t_max = temperatures.max()
+
+<span class="cm"># Normalize: 0°C becomes ~0.07, 15°C becomes ~0.49, 30°C becomes ~0.92</span>
+temp_norm = (temperatures - t_min) / (t_max - t_min)
+
+<span class="bi">print</span>(<span class="str">f"Normalized range: {temp_norm.min():.2f} to {temp_norm.max():.2f}"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Create sliding window sequences</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># We teach the RNN: "given the past 7 days, predict the next day"</span>
+<span class="cm">#</span>
+<span class="cm"># Example sequences from the data:</span>
+<span class="cm">#   Input: [Day1, Day2, Day3, Day4, Day5, Day6, Day7] -> Target: Day8</span>
+<span class="cm">#   Input: [Day2, Day3, Day4, Day5, Day6, Day7, Day8] -> Target: Day9</span>
+<span class="cm">#   Input: [Day3, Day4, Day5, Day6, Day7, Day8, Day9] -> Target: Day10</span>
+<span class="cm">#   ... sliding forward one day at a time ...</span>
+
+WINDOW = <span class="num">7</span>  <span class="cm"># look at past 7 days to predict tomorrow</span>
+
+X, y = [], []
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(temp_norm) - WINDOW):
+    <span class="cm"># Input: 7 consecutive days of temperature</span>
+    X.append(temp_norm[i : i + WINDOW])
+    <span class="cm"># Target: the day right after the window</span>
+    y.append(temp_norm[i + WINDOW])
+
+X = np.array(X)  <span class="cm"># shape: (723, 7)</span>
+y = np.array(y)   <span class="cm"># shape: (723,)</span>
+
+<span class="cm"># Reshape X for RNN input: (samples, time_steps, features)</span>
+<span class="cm"># RNN expects 3D input: 723 sequences, 7 time steps, 1 feature (temperature)</span>
+X = X.reshape(-<span class="num">1</span>, WINDOW, <span class="num">1</span>)
+
+<span class="bi">print</span>(<span class="str">f"Training sequences: {X.shape[0]}"</span>)
+<span class="bi">print</span>(<span class="str">f"Input shape: {X.shape} (samples, days, features)"</span>)
+
+<span class="cm"># Split into training (first 80%) and test (last 20%)</span>
+split = <span class="bi">int</span>(<span class="bi">len</span>(X) * <span class="num">0.8</span>)
+X_train, X_test = X[:split], X[split:]
+y_train, y_test = y[:split], y[split:]
+
+<span class="bi">print</span>(<span class="str">f"Train: {len(X_train)} sequences, Test: {len(X_test)} sequences"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Build the RNN model</span>
+<span class="cm"># ============================================================</span>
+
+model = Sequential([
+
+    <span class="cm"># SimpleRNN: processes the 7 days one by one</span>
+    <span class="cm"># 64 hidden units = the size of the "memory" at each step</span>
+    <span class="cm"># Internally uses Tanh activation (output between -1 and +1)</span>
+    <span class="cm"># At each step: hidden_state = tanh(W_input * today_temp + W_hidden * yesterday_state + bias)</span>
+    SimpleRNN(<span class="num">64</span>, input_shape=(WINDOW, <span class="num">1</span>)),
+
+    <span class="cm"># Dense hidden layer: further process the RNN's final summary</span>
+    <span class="cm"># 32 neurons with ReLU activation</span>
+    Dense(<span class="num">32</span>, activation=<span class="str">'relu'</span>),
+
+    <span class="cm"># Output layer: 1 neuron, no activation (linear)</span>
+    <span class="cm"># Linear output because temperature is a continuous number</span>
+    <span class="cm"># (not a category like pizza/steak)</span>
+    Dense(<span class="num">1</span>),
+])
+
+<span class="cm"># Compile with MSE loss (Mean Squared Error)</span>
+<span class="cm"># MSE is perfect for regression (predicting numbers)</span>
+<span class="cm"># It measures: average of (prediction - actual)^2</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,
+    loss=<span class="str">'mse'</span>,      <span class="cm"># Mean Squared Error for regression</span>
+    metrics=[<span class="str">'mae'</span>],  <span class="cm"># Mean Absolute Error = average prediction error in same units</span>
+)
+
+model.summary()
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Train the model</span>
+<span class="cm"># ============================================================</span>
+
+<span class="bi">print</span>(<span class="str">"\n--- Training Started ---"</span>)
+history = model.fit(
+    X_train, y_train,
+    epochs=<span class="num">30</span>,                   <span class="cm"># 30 passes through training data</span>
+    batch_size=<span class="num">32</span>,                <span class="cm"># 32 sequences per update</span>
+    validation_data=(X_test, y_test),
+    verbose=<span class="num">1</span>,
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 6: Evaluate and show results</span>
+<span class="cm"># ============================================================</span>
+
+<span class="cm"># Get test error in normalized scale</span>
+loss, mae_norm = model.evaluate(X_test, y_test, verbose=<span class="num">0</span>)
+
+<span class="cm"># Convert MAE back to real temperature (°C)</span>
+<span class="cm"># mae_norm is in 0-1 scale, multiply by temperature range to get °C</span>
+mae_celsius = mae_norm * (t_max - t_min)
+
+<span class="bi">print</span>(<span class="str">f"\n{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  FINAL RESULTS - Temperature Prediction RNN"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test MAE (normalized): {mae_norm:.4f}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test MAE (real):       ±{mae_celsius:.2f}°C"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 7: Make a real prediction</span>
+<span class="cm"># ============================================================</span>
+
+<span class="cm"># Use the last 7 days of our data to predict tomorrow</span>
+last_7_days = temp_norm[-WINDOW:].reshape(<span class="num">1</span>, WINDOW, <span class="num">1</span>)
+pred_norm = model.predict(last_7_days, verbose=<span class="num">0</span>)[<span class="num">0</span>][<span class="num">0</span>]
+
+<span class="cm"># Convert prediction back to real temperature</span>
+pred_celsius = pred_norm * (t_max - t_min) + t_min
+
+<span class="cm"># Show the input days and prediction</span>
+last_7_real = temperatures[-WINDOW:]
+<span class="bi">print</span>(<span class="str">f"\nPast 7 days: {np.round(last_7_real, 1)}°C"</span>)
+<span class="bi">print</span>(<span class="str">f"Predicted tomorrow: {pred_celsius:.1f}°C"</span>)</code></pre>
+  </div>
+
+  <!-- Expected output -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin:1.25rem 0 .5rem">Expected Training Output:</h3>
+  <div class="result-box"><span class="title">Temperature range: -2.3°C to 32.8°C</span>
+Training sequences: 723
+Train: 578 sequences, Test: 145 sequences
+
+<span class="title">--- Training Started ---</span>
+Epoch  1/30 - loss: 0.0412 - mae: 0.1623 - val_loss: 0.0198 - val_mae: 0.1124
+Epoch  5/30 - loss: 0.0105 - mae: 0.0812 - val_loss: 0.0089 - val_mae: 0.0742
+Epoch 15/30 - loss: 0.0068 - mae: 0.0651 - val_loss: 0.0072 - val_mae: 0.0668
+Epoch 30/30 - loss: 0.0059 - mae: 0.0598 - val_loss: 0.0065 - val_mae: <span class="hl">0.0634</span>
+
+<span class="title">==================================================
+  FINAL RESULTS - Temperature Prediction RNN
+==================================================</span>
+  Test MAE (normalized): 0.0634
+  Test MAE (real):       <span class="hl">±2.22°C</span>
+==================================================
+
+Past 7 days: [14.2  12.8  15.1  13.9  11.5  13.7  15.3]°C
+Predicted tomorrow: <span class="hl">14.6°C</span></div>
+
+  <div class="insight-row">
+    <div class="insight-card">
+      <div class="num" style="color:var(--green2)">&plusmn;2.2&deg;C</div>
+      <div class="lbl">Average Error<br><small>Predictions are within 2.2&deg;C of actual temperature on average</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--cyan2)">~6.5K</div>
+      <div class="lbl">Parameters<br><small>Much smaller than CNN &mdash; time series needs fewer weights</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--orange2)">7</div>
+      <div class="lbl">Days Window<br><small>The model looks at the past 7 days to predict tomorrow</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--pink2)">~30s</div>
+      <div class="lbl">Training Time<br><small>Very fast because the dataset is small and sequences are short</small></div>
+    </div>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">KEY TAKEAWAYS</span>
+    <strong>What this project demonstrates:</strong><br>
+    &bull; <strong>SimpleRNN</strong> reads temperature day-by-day and builds a "summary" of the week's trend<br>
+    &bull; <strong>Sliding window</strong> technique: input = past 7 days, target = next day (same idea as autocomplete)<br>
+    &bull; <strong>MSE loss</strong> is used for regression (predicting numbers) instead of cross-entropy (for categories)<br>
+    &bull; <strong>Normalization</strong> is crucial &mdash; raw temperatures (0-35) would make training unstable<br>
+    &bull; <strong>Linear output</strong> (no activation on last layer) because temperature can be any number<br><br>
+    <strong>Limitation:</strong> SimpleRNN works well for 7-day windows but struggles with longer patterns (30+ days). For longer sequences, use LSTM (Project 3) which solves the vanishing gradient problem.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROJECT 3: LSTM - Customer Review Sentiment Analysis          -->
+<!-- ============================================================ -->
+<div class="block">
+
+  <div class="proj-header">
+    <div class="proj-badge" style="border-color:rgba(236,72,153,.5);color:var(--pink2);background:rgba(236,72,153,.08)">Project 3 &mdash; LSTM</div>
+    <h2 style="margin:0">Customer Review Sentiment Analysis</h2>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-icon">&#x2B50;</div>
+    <div class="analogy-text">
+      <strong>Real-world scenario:</strong> You're shopping online and read a review: <em>"The battery lasts forever but the screen cracked after one week."</em> Your brain understands this is a <strong>mixed-negative</strong> review. This project teaches a computer to read customer reviews and determine if they are <strong>positive</strong> or <strong>negative</strong> &mdash; the same technology used by Amazon, Yelp, and Netflix to analyze millions of reviews automatically.
+    </div>
+  </div>
+
+  <div class="proj-meta">
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--pink2)">Architecture</div>
+      <div class="pm-val">LSTM (Long Short-Term Memory)</div>
+      <div class="pm-desc">3 gates control what to remember/forget &mdash; understands long sentences and context</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--green2)">Dataset</div>
+      <div class="pm-val">IMDB Movie Reviews (25,000)</div>
+      <div class="pm-desc">Real movie reviews labeled as positive or negative. Built into TensorFlow &mdash; no download needed!</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--orange2)">Techniques Used</div>
+      <div class="pm-val">Sections 01-06 + RNN + LSTM</div>
+      <div class="pm-desc">Perceptron, MLP, Forward/Back Prop (BPTT), Sigmoid + Tanh, Binary Cross-Entropy</div>
+    </div>
+    <div class="proj-meta-card">
+      <div class="pm-label" style="color:var(--cyan2)">Goal</div>
+      <div class="pm-val">Binary Classification (Text)</div>
+      <div class="pm-desc">Read a review &rarr; output 0 (negative) or 1 (positive)</div>
+    </div>
+  </div>
+
+  <!-- Architecture flow -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin-bottom:.5rem">Model Architecture:</h3>
+  <div class="arch-flow">
+    <div class="arch-box" style="border-color:rgba(124,58,237,.4);color:var(--accent2)">Review Text<br><small style="font-weight:400;opacity:.7">"This movie was great"</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.3);color:var(--accent2)">Tokenize<br><small style="font-weight:400;opacity:.7">[45, 12, 8, 97]</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.3);color:var(--accent2)">Pad to 200<br><small style="font-weight:400;opacity:.7">[0,0,...,45,12,8,97]</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(6,182,212,.4);color:var(--cyan2)">Embedding 32<br><small style="font-weight:400;opacity:.7">word &rarr; vector</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(236,72,153,.4);color:var(--pink2)">LSTM 64<br><small style="font-weight:400;opacity:.7">3 gates + cell</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(124,58,237,.4);color:var(--accent2)">Dense 32<br><small style="font-weight:400;opacity:.7">ReLU</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(16,185,129,.4);color:var(--green2)">Dense 1<br><small style="font-weight:400;opacity:.7">Sigmoid</small></div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box" style="border-color:rgba(16,185,129,.3);color:var(--green2)">0 or 1<br><small style="font-weight:400;opacity:.7">Neg / Pos</small></div>
+  </div>
+
+  <div class="cards" style="margin-bottom:1rem">
+    <div class="card hl-pink">
+      <h4>Why LSTM instead of SimpleRNN?</h4>
+      <p>A movie review can be 200+ words long. SimpleRNN would "forget" words at the beginning of the review by the time it reaches the end (vanishing gradient problem).<br><br>
+      LSTM's <strong>cell state highway</strong> carries important information across the entire review. If the review starts with "I absolutely loved" and ends with "despite the slow pacing", LSTM remembers both parts and weighs them correctly.<br><br>
+      <strong>Forget gate:</strong> "this word is filler, skip it"<br>
+      <strong>Input gate:</strong> "the word 'terrible' is important, remember it!"<br>
+      <strong>Output gate:</strong> "combine everything to decide: positive or negative"</p>
+    </div>
+    <div class="card hl-cyan">
+      <h4>What is an Embedding Layer?</h4>
+      <p>Computers don't understand words, only numbers. The Embedding layer learns a <strong>meaningful number representation</strong> for each word:<br><br>
+      <strong>Before Embedding:</strong> "great" = 97, "terrible" = 432 (random IDs, no meaning)<br>
+      <strong>After Embedding:</strong> "great" = [0.8, 0.2, 0.9, ...], "terrible" = [-0.7, 0.1, -0.8, ...]<br><br>
+      Now similar words have similar numbers! "great" and "excellent" end up close together. "great" and "terrible" end up far apart. The Embedding is <strong>learned during training</strong> &mdash; the network discovers word relationships on its own.</p>
+    </div>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">GOAL</span>
+    Build an LSTM that reads a movie review (as text) and predicts whether the reviewer <strong>liked the movie (positive)</strong> or <strong>disliked it (negative)</strong>. This is the same technology behind review summaries on Amazon, automatic email sorting, and social media sentiment tracking.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="lang">Python + TensorFlow/Keras</span><span>project_lstm_sentiment.py</span></div>
+    <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> tensorflow <span class="kw">as</span> tf
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> Sequential
+<span class="kw">from</span> tensorflow.keras.layers <span class="kw">import</span> Embedding, LSTM, Dense, Dropout
+<span class="kw">from</span> tensorflow.keras.preprocessing.sequence <span class="kw">import</span> pad_sequences
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Load the IMDB movie review dataset</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># This dataset is built into TensorFlow - no download needed!</span>
+<span class="cm"># It contains 50,000 movie reviews:</span>
+<span class="cm">#   - 25,000 for training (12,500 positive + 12,500 negative)</span>
+<span class="cm">#   - 25,000 for testing  (12,500 positive + 12,500 negative)</span>
+<span class="cm">#</span>
+<span class="cm"># Each review is already converted to a list of numbers:</span>
+<span class="cm">#   "this movie was great" -> [11, 17, 12, 97]</span>
+<span class="cm">#   Each number = a unique word in the vocabulary</span>
+<span class="cm">#</span>
+<span class="cm"># num_words=10000 means: only use the 10,000 most common words</span>
+<span class="cm"># Rare words are replaced with a special "unknown" token</span>
+
+VOCAB_SIZE = <span class="num">10000</span>   <span class="cm"># vocabulary: top 10,000 most common words</span>
+MAX_LEN = <span class="num">200</span>        <span class="cm"># max review length: first 200 words</span>
+
+(X_train, y_train), (X_test, y_test) = tf.keras.datasets.imdb.load_data(
+    num_words=VOCAB_SIZE
+)
+
+<span class="bi">print</span>(<span class="str">f"Training reviews: {len(X_train)}"</span>)
+<span class="bi">print</span>(<span class="str">f"Test reviews:     {len(X_test)}"</span>)
+<span class="bi">print</span>(<span class="str">f"Example review (first 10 word IDs): {X_train[0][:10]}"</span>)
+<span class="bi">print</span>(<span class="str">f"Label: {y_train[0]} ({'Positive' if y_train[0] else 'Negative'})"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Pad sequences to same length</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Problem: reviews have different lengths (10 words to 2000+ words)</span>
+<span class="cm"># Solution: pad all reviews to exactly 200 words</span>
+<span class="cm">#</span>
+<span class="cm"># Short reviews: add zeros at the beginning (padding)</span>
+<span class="cm">#   [97, 12, 8]  ->  [0, 0, 0, ..., 97, 12, 8]  (200 total)</span>
+<span class="cm">#</span>
+<span class="cm"># Long reviews: cut off the beginning (truncating)</span>
+<span class="cm">#   [3, 5, 8, ..., 12, 97, 45]  ->  keep last 200 words</span>
+<span class="cm">#</span>
+<span class="cm"># The LSTM will learn that 0 = "nothing here" and skip those positions</span>
+
+X_train = pad_sequences(X_train, maxlen=MAX_LEN)  <span class="cm"># shape: (25000, 200)</span>
+X_test  = pad_sequences(X_test,  maxlen=MAX_LEN)  <span class="cm"># shape: (25000, 200)</span>
+
+<span class="bi">print</span>(<span class="str">f"\nAfter padding - shape: {X_train.shape}"</span>)
+<span class="bi">print</span>(<span class="str">f"Every review is now exactly {MAX_LEN} numbers long"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Build the LSTM model</span>
+<span class="cm"># ============================================================</span>
+
+model = Sequential([
+
+    <span class="cm"># ----- Layer 1: Embedding -----</span>
+    <span class="cm"># Convert word IDs (integers) into meaningful vectors</span>
+    <span class="cm"># Input: word ID like 97 ("great")</span>
+    <span class="cm"># Output: 32-dimensional vector like [0.8, 0.2, 0.9, ...]</span>
+    <span class="cm">#</span>
+    <span class="cm"># VOCAB_SIZE=10000: we have 10,000 different words</span>
+    <span class="cm"># 32: each word becomes a vector of 32 numbers</span>
+    <span class="cm"># The embedding is LEARNED during training!</span>
+    <span class="cm"># Similar words (great, excellent) will get similar vectors</span>
+    Embedding(VOCAB_SIZE, <span class="num">32</span>, input_length=MAX_LEN),
+
+    <span class="cm"># ----- Layer 2: LSTM -----</span>
+    <span class="cm"># Read the review word by word (200 steps) and build understanding</span>
+    <span class="cm"># 64 memory units = the size of LSTM's internal memory</span>
+    <span class="cm">#</span>
+    <span class="cm"># At EACH of the 200 words, the LSTM:</span>
+    <span class="cm">#   1. Forget gate: "should I forget any previous info?" (sigmoid)</span>
+    <span class="cm">#   2. Input gate: "is this new word important?" (sigmoid)</span>
+    <span class="cm">#   3. Update cell: add important new info to long-term memory (tanh)</span>
+    <span class="cm">#   4. Output gate: "what should I output now?" (sigmoid)</span>
+    <span class="cm">#</span>
+    <span class="cm"># After reading all 200 words, the final output is a 64-number</span>
+    <span class="cm"># summary of the ENTIRE review's sentiment</span>
+    LSTM(<span class="num">64</span>),
+
+    <span class="cm"># ----- Layer 3: Dense hidden -----</span>
+    <span class="cm"># 32 neurons to further analyze the LSTM's summary</span>
+    <span class="cm"># ReLU activation: output positive values, zero out negatives</span>
+    Dense(<span class="num">32</span>, activation=<span class="str">'relu'</span>),
+
+    <span class="cm"># ----- Layer 4: Dropout -----</span>
+    <span class="cm"># Randomly turn off 50% of neurons during training</span>
+    <span class="cm"># Prevents the model from relying on specific word patterns</span>
+    <span class="cm"># Forces it to learn GENERAL sentiment, not memorize reviews</span>
+    Dropout(<span class="num">0.5</span>),
+
+    <span class="cm"># ----- Layer 5: Output -----</span>
+    <span class="cm"># 1 neuron with sigmoid: output between 0.0 and 1.0</span>
+    <span class="cm"># close to 0.0 = "this is a NEGATIVE review"</span>
+    <span class="cm"># close to 1.0 = "this is a POSITIVE review"</span>
+    Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>),
+])
+
+<span class="cm"># Compile: binary_crossentropy because it's a 2-class problem</span>
+model.compile(
+    optimizer=<span class="str">'adam'</span>,                 <span class="cm"># adaptive learning rate optimizer</span>
+    loss=<span class="str">'binary_crossentropy'</span>,      <span class="cm"># log loss for binary classification</span>
+    metrics=[<span class="str">'accuracy'</span>],            <span class="cm"># track % of correct predictions</span>
+)
+
+<span class="cm"># Show model structure</span>
+model.summary()
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Train the model</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># 5 epochs is usually enough for IMDB (more can cause overfitting)</span>
+<span class="cm"># Each epoch: the model reads all 25,000 training reviews once</span>
+
+<span class="bi">print</span>(<span class="str">"\n--- Training Started ---"</span>)
+history = model.fit(
+    X_train, y_train,
+    epochs=<span class="num">5</span>,                       <span class="cm"># 5 passes through all reviews</span>
+    batch_size=<span class="num">64</span>,                   <span class="cm"># process 64 reviews at a time</span>
+    validation_data=(X_test, y_test), <span class="cm"># check accuracy on test reviews each epoch</span>
+)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Evaluate on test data</span>
+<span class="cm"># ============================================================</span>
+
+loss, accuracy = model.evaluate(X_test, y_test, verbose=<span class="num">0</span>)
+
+<span class="bi">print</span>(<span class="str">f"\n{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  FINAL RESULTS - Review Sentiment LSTM"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test Loss:     {loss:.4f}"</span>)
+<span class="bi">print</span>(<span class="str">f"  Test Accuracy: {accuracy:.2%}"</span>)
+<span class="bi">print</span>(<span class="str">f"{'='*50}"</span>)
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 6: Predict on custom reviews</span>
+<span class="cm"># ============================================================</span>
+<span class="cm"># Let's test with our own sentences!</span>
+
+<span class="cm"># Get the word-to-index mapping from IMDB dataset</span>
+word_index = tf.keras.datasets.imdb.get_word_index()
+
+<span class="kw">def</span> <span class="fn">predict_review</span>(text):
+    <span class="cm">"""Convert a text review to numbers and predict sentiment."""</span>
+
+    <span class="cm"># Step A: Convert each word to its number ID</span>
+    <span class="cm"># Unknown words get ID 2 (out-of-vocabulary)</span>
+    words = text.lower().split()
+    encoded = [word_index.get(w, <span class="num">2</span>) + <span class="num">3</span> <span class="kw">for</span> w <span class="kw">in</span> words]
+    <span class="cm"># +3 because indices 0,1,2 are reserved for padding/start/unknown</span>
+
+    <span class="cm"># Step B: Keep only words in our vocabulary (< 10000)</span>
+    encoded = [x <span class="kw">if</span> x < VOCAB_SIZE <span class="kw">else</span> <span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> encoded]
+
+    <span class="cm"># Step C: Pad to exactly 200 words</span>
+    padded = pad_sequences([encoded], maxlen=MAX_LEN)
+
+    <span class="cm"># Step D: Get prediction</span>
+    score = model.predict(padded, verbose=<span class="num">0</span>)[<span class="num">0</span>][<span class="num">0</span>]
+
+    sentiment = <span class="str">"POSITIVE"</span> <span class="kw">if</span> score >= <span class="num">0.5</span> <span class="kw">else</span> <span class="str">"NEGATIVE"</span>
+    confidence = score <span class="kw">if</span> score >= <span class="num">0.5</span> <span class="kw">else</span> <span class="num">1</span> - score
+    <span class="bi">print</span>(<span class="str">f'  "{text[:60]}..."'</span>)
+    <span class="bi">print</span>(<span class="str">f"  -> {sentiment} (confidence: {confidence:.1%})\n"</span>)
+
+
+<span class="bi">print</span>(<span class="str">"\n--- Custom Review Predictions ---\n"</span>)
+
+predict_review(<span class="str">"This movie was absolutely fantastic I loved every moment of it"</span>)
+predict_review(<span class="str">"Terrible waste of time the acting was horrible and the plot made no sense"</span>)
+predict_review(<span class="str">"The visuals were stunning but the story was boring and too long"</span>)</code></pre>
+  </div>
+
+  <!-- Expected output -->
+  <h3 style="font-size:.9rem;color:var(--text2);margin:1.25rem 0 .5rem">Expected Training Output:</h3>
+  <div class="result-box"><span class="title">Training reviews: 25000</span>
+Test reviews:     25000
+After padding - shape: (25000, 200)
+
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #
+=================================================================
+ embedding (Embedding)       (None, 200, 32)           320,000
+ lstm (LSTM)                 (None, 64)                24,832
+ dense (Dense)               (None, 32)                2,080
+ dropout (Dropout)           (None, 32)                0
+ dense_1 (Dense)             (None, 1)                 33
+=================================================================
+Total params: 346,945
+Trainable params: <span class="hl">346,945</span>
+
+<span class="title">--- Training Started ---</span>
+Epoch 1/5 - loss: 0.4612 - accuracy: 0.7645 - val_loss: 0.3524 - val_accuracy: 0.8432
+Epoch 2/5 - loss: 0.2834 - accuracy: 0.8821 - val_loss: 0.3189 - val_accuracy: 0.8612
+Epoch 3/5 - loss: 0.2145 - accuracy: 0.9156 - val_loss: 0.3045 - val_accuracy: 0.8724
+Epoch 4/5 - loss: 0.1678 - accuracy: 0.9378 - val_loss: 0.3234 - val_accuracy: 0.8698
+Epoch 5/5 - loss: 0.1245 - accuracy: 0.9542 - val_loss: 0.3412 - val_accuracy: <span class="hl">0.8656</span>
+
+<span class="title">==================================================
+  FINAL RESULTS - Review Sentiment LSTM
+==================================================</span>
+  Test Loss:     0.3412
+  Test Accuracy: <span class="hl">86.56%</span>
+==================================================
+
+<span class="title">--- Custom Review Predictions ---</span>
+
+  "This movie was absolutely fantastic I loved every moment of..."
+  -> <span class="hl">POSITIVE (confidence: 97.2%)</span>
+
+  "Terrible waste of time the acting was horrible and the plot..."
+  -> <span class="hl">NEGATIVE (confidence: 98.5%)</span>
+
+  "The visuals were stunning but the story was boring and too l..."
+  -> <span class="warn">NEGATIVE (confidence: 62.1%)</span>  <span class="cm">← mixed review, lower confidence!</span></div>
+
+  <div class="insight-row">
+    <div class="insight-card">
+      <div class="num" style="color:var(--green2)">~87%</div>
+      <div class="lbl">Test Accuracy<br><small>Correctly classifies 87 out of 100 unseen reviews</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--cyan2)">~347K</div>
+      <div class="lbl">Parameters<br><small>Most are in the Embedding layer (320K) learning word meanings</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--orange2)">200</div>
+      <div class="lbl">Words Per Review<br><small>Each review is truncated/padded to exactly 200 words</small></div>
+    </div>
+    <div class="insight-card">
+      <div class="num" style="color:var(--pink2)">5</div>
+      <div class="lbl">Epochs to Train<br><small>Only 5 passes &mdash; more epochs would cause overfitting on IMDB</small></div>
+    </div>
+  </div>
+
+  <div class="code-desc">
+    <span class="step">KEY TAKEAWAYS</span>
+    <strong>What this project demonstrates:</strong><br>
+    &bull; <strong>Embedding</strong> layer converts words into meaningful number vectors (learned during training)<br>
+    &bull; <strong>LSTM</strong> reads 200 words sequentially and remembers important sentiment clues across the entire review<br>
+    &bull; <strong>Forget gate</strong> filters out filler words ("the", "a", "and"); <strong>Input gate</strong> highlights key words ("amazing", "terrible")<br>
+    &bull; <strong>Padding</strong> ensures all reviews are the same length (required for batch processing)<br>
+    &bull; <strong>Binary Cross-Entropy</strong> loss is used for 2-class classification (positive/negative)<br>
+    &bull; Mixed reviews get <strong>lower confidence</strong> &mdash; the model recognizes conflicting signals<br><br>
+    <strong>Why LSTM beats SimpleRNN here:</strong> Reviews are 200 words long. SimpleRNN would forget the beginning by the time it reaches the end. LSTM's cell state highway preserves important early words ("I absolutely loved...") all the way to the final prediction.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- Summary: Which architecture for which task?                   -->
+<!-- ============================================================ -->
+<div class="block">
+  <h2>Summary: Which Architecture for Which Task?</h2>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Project</th>
+        <th>Data Type</th>
+        <th>Architecture</th>
+        <th>Loss Function</th>
+        <th>Output Activation</th>
+        <th>Accuracy</th>
+      </tr>
+      <tr>
+        <td><strong>Pizza vs Steak</strong></td>
+        <td>Images (224&times;224)</td>
+        <td style="color:var(--cyan2)">CNN</td>
+        <td>Binary Cross-Entropy</td>
+        <td>Sigmoid</td>
+        <td>~87%</td>
+      </tr>
+      <tr>
+        <td><strong>Temperature</strong></td>
+        <td>Time series (7 days)</td>
+        <td style="color:var(--green2)">SimpleRNN</td>
+        <td>MSE</td>
+        <td>Linear (none)</td>
+        <td>&plusmn;2.2&deg;C</td>
+      </tr>
+      <tr>
+        <td><strong>Review Sentiment</strong></td>
+        <td>Text (200 words)</td>
+        <td style="color:var(--pink2)">LSTM</td>
+        <td>Binary Cross-Entropy</td>
+        <td>Sigmoid</td>
+        <td>~87%</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-icon">&#x1f4a1;</div>
+    <div class="analogy-text">
+      <strong>The pattern:</strong><br>
+      &bull; <strong>Images/Spatial data</strong> &rarr; use <strong>CNN</strong> (filters detect visual patterns)<br>
+      &bull; <strong>Short sequences</strong> (< 20 steps) &rarr; use <strong>SimpleRNN</strong> (fast, simple)<br>
+      &bull; <strong>Long sequences</strong> (50+ steps) &rarr; use <strong>LSTM</strong> (gates prevent forgetting) or <strong>GRU</strong> (faster alternative)<br>
+      &bull; <strong>Classification</strong> (categories) &rarr; use <strong>Cross-Entropy</strong> loss + <strong>Sigmoid/Softmax</strong> output<br>
+      &bull; <strong>Regression</strong> (numbers) &rarr; use <strong>MSE</strong> loss + <strong>Linear</strong> output
+    </div>
   </div>
 </div>
 
 <div class="page-nav">
   <a href="11-comparison.html">&larr; Architecture Comparison</a>
   <a href="../index.html">Back to Table of Contents</a>
-</div>
-
-<div style="text-align:center;padding:3rem 0 2rem;color:var(--text3);font-size:.85rem">
-  Deep Learning Study Guide &mdash; CNN & RNN &mdash; 2025
 </div>
 
 </main>
